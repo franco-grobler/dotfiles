@@ -19,7 +19,6 @@
     ];
 
     casks = [
-      "balenaetcher"
       "claude"
       "drawio"
       "freecad"
