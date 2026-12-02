@@ -42,6 +42,8 @@
     onActivation = {
       autoUpdate = false;
       upgrade = true;
+      # Remove anything installed but not declared here or in a profile.
+      cleanup = "uninstall";
     };
   };
 }
