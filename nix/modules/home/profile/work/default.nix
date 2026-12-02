@@ -99,7 +99,6 @@ in
     gnumake
     gnused
     hyperfine
-    qmk
     uv
   ];
 }

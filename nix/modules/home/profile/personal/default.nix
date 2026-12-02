@@ -368,7 +368,8 @@ in
   home.packages = with pkgs; [
     devbox
     devenv
-    qmk
+    # qmk is not installed globally: it carries ~3GB of ARM and AVR
+    # toolchains. `nix shell nixpkgs#qmk` when flashing; GC reclaims it after.
     # sentry-cli
   ];
 }
