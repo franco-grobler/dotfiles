@@ -7,5 +7,6 @@
     locale
     macos-defaults
     touch-id
+    zsh
   ];
 }

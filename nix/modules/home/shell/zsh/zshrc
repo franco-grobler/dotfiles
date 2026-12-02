@@ -21,9 +21,15 @@ if [[ "$(uname)" == 'Darwin' ]]; then
   export CC="/opt/homebrew/opt/llvm/bin/clang"
   export AR="/opt/homebrew/opt/llvm/bin/llvm-ar"
 
-  # Mole completions
-  if _mole_completion="$(mole completion zsh 2>/dev/null)"; then
-    eval "$_mole_completion"
+  # Mole completions. `mole completion zsh` takes ~200ms, so its output is
+  # cached and only regenerated when the mole binary is newer than the cache.
+  if _mole_bin="$(command -v mole)"; then
+    _mole_cache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/mole-completion.zsh"
+    if [[ ! -s $_mole_cache || $_mole_bin -nt $_mole_cache ]]; then
+      mkdir -p "${_mole_cache:h}"
+      mole completion zsh >| "$_mole_cache" 2>/dev/null
+    fi
+    source "$_mole_cache"
   fi
-  unset _mole_completion
+  unset _mole_bin _mole_cache
 fi
