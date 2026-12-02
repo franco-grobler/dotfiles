@@ -77,5 +77,25 @@ in
     };
   };
 
+  # Weekly GC, an hour before the optimise run so it has less to hard-link.
+  # nh.nix leaves cleanup off on darwin and `nix.gc` is inert under
+  # `nix.enable = false`, so without this nothing ever collects. Old system
+  # generations go after 14 days; project roots (.devenv, .direnv, .devbox)
+  # are never touched -- delete those directories to release them.
+  launchd.daemons.nix-gc = {
+    command = "/nix/var/nix/profiles/default/bin/nix-collect-garbage --delete-older-than 14d";
+    serviceConfig = {
+      StartCalendarInterval = [
+        {
+          Weekday = 1;
+          Hour = 2;
+          Minute = 0;
+        }
+      ];
+      ProcessType = "Background";
+      LowPriorityIO = true;
+    };
+  };
+
   system.stateVersion = 6;
 }
