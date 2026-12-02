@@ -159,8 +159,16 @@ in
   '';
 
   dotfiles = {
-    # The homelab's build box; `docker context use lab` to point the CLI at it.
-    docker.contexts.lab = "ssh://dev@builder.k8s.lab.bamboo.grobler.fyi";
+    # `docker context use <name>` switches between them; lab is the one in
+    # use (the current context is imperative -- see container/docker-contexts.nix).
+    docker.contexts = {
+      # The homelab's build box.
+      lab = "ssh://dev@builder.k8s.lab.bamboo.grobler.fyi";
+      # Apple's `container`, through socktainer's Docker-compatible API
+      # (darwin/profile/personal/). `docker --context container ...` for one
+      # command without switching.
+      container = "unix:///opt/homebrew/var/run/socktainer/.socktainer/container.sock";
+    };
 
     # The key each host authenticates with; see core/ssh/. 1Password items are
     # referenced by id because their titles collide with the login items.

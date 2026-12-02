@@ -16,6 +16,12 @@
       "cocoapods"
       "mas"
       "mole"
+      {
+        # A Docker API over Apple's `container`, for the docker CLI's
+        # `container` context (home/profile/personal/). Run as a login service.
+        name = "socktainer";
+        start_service = true;
+      }
     ];
 
     casks = [
