@@ -5,6 +5,7 @@
 {
   homebrew = {
     brews = [
+      "colima" # local docker VM; see home/container/colima/
       "mole"
     ];
 

@@ -2,7 +2,7 @@
 { features, ... }:
 {
   imports = with features; [
-    colima
+    docker-cli
     docker-contexts
     lazydocker
   ];

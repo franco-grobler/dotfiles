@@ -100,7 +100,7 @@ home/
 ├── code/               neovim languages atlas pnpm octave posting lazysql
 │   └── languages/      go python nix lua sh web tex markdown docker dlv misc
 ├── ai/                 claude opencode cursor-cli
-├── container/          colima lazydocker
+├── container/          docker-cli docker-contexts colima lazydocker
 ├── monitor/            btop htop fastfetch
 ├── desktop/            hyprland hypridle hyprlock hyprpaper waybar rofi mako
 │                       walker omarchy theme browsers gui-apps wallpapers

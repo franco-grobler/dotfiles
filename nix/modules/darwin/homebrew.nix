@@ -9,7 +9,6 @@
 
     brews = [
       "opencode"
-      "colima"
       "container"
       "llvm"
       # Instead of nixpkgs' -- see home/code/languages/docker.nix.

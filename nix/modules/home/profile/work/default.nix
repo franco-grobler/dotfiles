@@ -11,11 +11,15 @@ let
 in
 {
   config,
+  features,
   lib,
   pkgs,
   ...
 }:
 {
+  # Only this mac runs a local docker VM; personal builds remotely.
+  imports = with features; [ colima ];
+
   programs = {
     git = {
       settings.user = {
