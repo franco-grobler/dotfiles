@@ -20,11 +20,6 @@
       "claude-code"
       "figma"
       "ghostty"
-      {
-        # Ships without a checksum, so it can't meet the global require_sha.
-        name = "google-chrome";
-        args.require_sha = false;
-      }
       "slack"
     ];
 

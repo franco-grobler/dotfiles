@@ -29,6 +29,17 @@
       "drawio"
       "freecad"
       "google-gemini"
+      {
+        # Personal only: the work mac gets Chrome from MDM in /Applications.
+        # Ships without a checksum, so it can't meet the global require_sha.
+        # Lives in /Applications (not ~/Applications) because Playwright's
+        # `chrome` channel only looks there.
+        name = "google-chrome";
+        args = {
+          require_sha = false;
+          appdir = "/Applications";
+        };
+      }
       "inkscape"
       "keka"
       "skim"

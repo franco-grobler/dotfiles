@@ -2,6 +2,9 @@
 #
 # No `masApps`: the App Store is disabled on the work mac, so App Store apps
 # would fail activation. Use a cask instead where one exists.
+#
+# No google-chrome either: MDM installs it in /Applications, and a second
+# cask copy fights it for the http(s) handler.
 {
   homebrew = {
     brews = [
