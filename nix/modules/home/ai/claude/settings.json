@@ -44,5 +44,8 @@
       "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment"
     ]
   },
-  "switchModelsOnFlag": false
+  "switchModelsOnFlag": false,
+  "sandbox": {
+    "enabled": true
+  }
 }
