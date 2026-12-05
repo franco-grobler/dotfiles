@@ -95,6 +95,9 @@ in
     ])
     kubectl
     kubernetes-helm
+    # Azure's exec credential plugin for AAD-enabled AKS clusters (~/.kube/config
+    # calls `kubelogin`). Not int128's OIDC plugin, which is `kubelogin-oidc`.
+    kubelogin
 
     # Carried over from the old work setup (branch feat/cloudsmiths), so the
     # switch doesn't take them off PATH.
