@@ -19,10 +19,16 @@ in
         # Wayland; wl-clipboard comes with the desktop group.
         pbcopy = "wl-copy";
         pbpaste = "wl-paste";
+        reboot = "systemctl reboot";
+        poweroff = "systemctl poweroff";
+        suspend = "systemctl suspend";
       }
     else if isDarwin then
       {
         drawio = "$HOME/Applications/draw.io.app/Contents/MacOS/draw.io";
+        reboot = "osascript -e 'tell app \"System Events\" to restart'";
+        poweroff = "osascript -e 'tell app \"System Events\" to shut down'";
+        suspend = "pmset sleepnow";
       }
     else
       { }
