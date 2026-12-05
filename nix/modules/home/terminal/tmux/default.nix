@@ -108,6 +108,20 @@ in
       '';
     };
 
+    # A running server keeps the store paths from the generation it last read,
+    # and a GC leaves them dangling: bindings fail with exit 127 and, worse,
+    # default-command (set by sensible) points at a deleted
+    # reattach-to-user-namespace, so every new pane dies on the spot. Re-source
+    # the new config after each switch. sensible only sets default-command
+    # while it is still the default, so unset it first or the stale value
+    # survives the reload.
+    home.activation.reloadTmux = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      if ${lib.getExe pkgs.tmux} has-session 2>/dev/null; then
+        run ${lib.getExe pkgs.tmux} set-option -gu default-command || true
+        run ${lib.getExe pkgs.tmux} source-file ${lib.escapeShellArg "${tmuxConfigDir}/tmux.conf"} || true
+      fi
+    '';
+
     xdg.configFile = {
       "tmux/theme.conf".source = ./theme.conf;
       "tmux/keybindings.conf".source = ./keybindings.conf;
