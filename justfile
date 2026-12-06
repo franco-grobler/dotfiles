@@ -75,13 +75,15 @@ nix-token item="op://3qgfzteicksd5qcf74e5wphy7q/4hrgqattsgtiqhrvqd7l5jbese/crede
 nix-hardware host="":
     @_scripts/nix_hardware.sh "{{ host }}"
 
-# Update system flake lockfile.
+# Update system flake lockfile and Neovim plugin lockfile.
 [group('Nix')]
 nix-update:
     command -v brew >/dev/null 2>&1 && brew update || true
     command -v mas >/dev/null 2>&1 && mas upgrade || true
     nix flake update --flake ./nix
     git add-and-commit nix/flake.lock "chore(nix): update nix flake lockfile" || true
+    nvim --headless "+Lazy! sync" +qa
+    git add-and-commit nvim/lazy-lock.json "chore(nvim): update lazy lockfile" || true
 
 # First run on a fresh machine, before darwin-rebuild/nixos-rebuild exist.
 [group('Nix')]
