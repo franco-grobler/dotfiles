@@ -10,7 +10,7 @@
 #
 # Its module turns off programs.direnv's shell integrations itself; direnv and
 # nix-direnv stay installed underneath it.
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [ inputs.direnv-instant.homeModules.direnv-instant ];
 
@@ -21,6 +21,11 @@
 
   programs.direnv-instant = {
     enable = true;
+    # Upstream's checks drive real tmux servers against wall-clock deadlines,
+    # which a busy machine misses mid-rebuild ("start blocked").
+    package = (pkgs.callPackage "${inputs.direnv-instant}/default.nix" { }).overrideAttrs {
+      doCheck = false;
+    };
     enableBashIntegration = true;
     enableNushellIntegration = true;
     enableZshIntegration = true;
