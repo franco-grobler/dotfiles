@@ -182,7 +182,9 @@ in
       builder-root = bambooAdmin;
       nixos-laptop = nixosKey;
     }
-    // lib.genAttrs (lib.concatLists (lib.mapAttrsToList labNames lab)) (_: bambooAdmin)
+    // lib.genAttrs (lib.concatLists (lib.mapAttrsToList labNames lab)) (
+      _: bambooAdmin
+    )
     # The desktop has its own key rather than the admin one.
     // lib.genAttrs (labNames "nixos" lab.nixos) (_: nixosKey);
 
@@ -376,8 +378,7 @@ in
   home.packages = with pkgs; [
     devbox
     devenv
-    # qmk is not installed globally: it carries ~3GB of ARM and AVR
-    # toolchains. `nix shell nixpkgs#qmk` when flashing; GC reclaims it after.
+    uv
     # sentry-cli
   ];
 }
