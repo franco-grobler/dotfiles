@@ -195,62 +195,6 @@ in
     # machines. Captured from the live sessions these replaced; see
     # terminal/tmuxinator for the schema. Shared projects (Dotfiles) live there.
     sessions = {
-      "Anke van Zyl" = {
-        root = "~/Code/Tweedill/anke-van-zyl/anke-van-zyl-website";
-        windows = [
-          { name = "editor"; }
-          {
-            name = "dev";
-            layout = "main-vertical";
-            panes = [
-              "."
-              "."
-              "."
-            ];
-          }
-        ];
-      };
-
-      "Costing calculator" = {
-        root = "~/Code/GrowCreativeCo/costing-calculator";
-        windows = [
-          { name = "editor"; }
-          {
-            name = "dev";
-            layout = "main-vertical";
-            panes = [
-              "."
-              "src-tauri"
-              "."
-            ];
-          }
-        ];
-      };
-
-      "Cowsay" = {
-        root = "~/Code/Personal/cowsay-rs";
-        windows = [
-          { name = "editor"; }
-          { name = "shell"; }
-        ];
-      };
-
-      "Edge" = {
-        root = "~/Code/Tweedill/edge/main/";
-        windows = [
-          { name = "editor"; }
-          {
-            name = "dev";
-            layout = "main-vertical";
-            panes = [
-              "."
-              "."
-              "."
-            ];
-          }
-        ];
-      };
-
       "Homelab" = {
         root = "~/Code/Personal/homelab-infra/main/";
         windows = [
@@ -260,46 +204,6 @@ in
             layout = "main-vertical";
             panes = [
               "."
-              "."
-              "."
-            ];
-          }
-        ];
-      };
-
-      # Three git worktrees of the same repo, one window each.
-      "Khula" = {
-        root = "~/Code/GrowCreativeCo/Khula/khula/feat/hookup";
-        windows = [
-          { name = "editor"; }
-          {
-            name = "dev";
-            layout = "main-vertical";
-            panes = [
-              "."
-              "."
-              "."
-            ];
-          }
-          {
-            name = "dashboard";
-            root = "~/Code/GrowCreativeCo/Khula/khula/feat/dashboard";
-          }
-          {
-            name = "llm-integration";
-            root = "~/Code/GrowCreativeCo/Khula/khula/feat/llm-integration";
-          }
-        ];
-      };
-
-      "MSc" = {
-        root = "~/Documents/University/Masters of Computer Science/Thesis/Report.nosync";
-        windows = [
-          { name = "editor"; }
-          {
-            name = "dev";
-            layout = "even-horizontal";
-            panes = [
               "."
               "."
             ];
@@ -326,52 +230,6 @@ in
         ];
       };
 
-      "Streamy backend" = {
-        root = "~/Documents/University/Masters of Computer Science/Thesis/Code.nosync/streamy-backend";
-        windows = [
-          { name = "editor"; }
-          {
-            name = "dev";
-            layout = "even-horizontal";
-            panes = [
-              "."
-              "."
-            ];
-          }
-        ];
-      };
-
-      "go-api-gen" = {
-        root = "~/Code/Personal/go-api-gen/main";
-        windows = [
-          { name = "editor"; }
-          {
-            name = "dev";
-            layout = "even-horizontal";
-            panes = [
-              "."
-              "."
-            ];
-          }
-        ];
-      };
-
-      # Was a fourth window on the Dotfiles session; split out so the shared
-      # Dotfiles project stays valid on the work mac, which has no qmk checkout.
-      "QMK" = {
-        root = "~/qmk_firmware";
-        windows = [
-          { name = "editor"; }
-          {
-            name = "dev";
-            layout = "even-horizontal";
-            panes = [
-              "."
-              "~/dotfiles"
-            ];
-          }
-        ];
-      };
     };
   };
 
