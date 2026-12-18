@@ -1,0 +1,87 @@
+# Weekly lockfile bump, as a pull request so CI has to agree before it lands.
+#
+# The manual path is still `just nix-update`, which also updates brew and mas;
+# this one only moves flake.lock, which is the part that can be checked without
+# a machine in front of it.
+#
+# The pull request comes from the `update-flake-lock` branch, force-pushed each
+# week, so an unmerged bump is replaced rather than stacked.
+#
+# CI on that pull request: pushes and pull requests made with the automatic
+# token start no workflows. Set a LOCK_UPDATE_TOKEN secret (a personal token
+# with repository read/write) and they will; without it, run CI by hand or
+# push to the branch yourself.
+name: Update flake.lock
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    name: Bump flake.lock
+    # The cluster's single-use pods (homelab-infra ADR 0042): only the inputs'
+    # sources are fetched, nothing is built.
+    runs-on: k8s
+    env:
+      BRANCH: update-flake-lock
+      TITLE: "chore(nix): update nix flake lockfile"
+      TOKEN: ${{ secrets.LOCK_UPDATE_TOKEN || github.token }}
+      API: ${{ github.server_url }}/api/v1/repos/${{ github.repository }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          token: ${{ env.TOKEN }}
+
+      - name: Update the lockfile
+        working-directory: nix
+        run: |
+          set -euo pipefail
+          # nix prints what moved on stderr; that becomes the PR body.
+          nix flake update 2>&1 | tee "$RUNNER_TEMP/update.log"
+
+      - name: Open or refresh the pull request
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- nix/flake.lock; then
+            echo "flake.lock is already current"
+            exit 0
+          fi
+
+          git config user.name "forgejo-actions[bot]"
+          git config user.email "forgejo-actions@noreply.localhost"
+          git switch --create "$BRANCH"
+          git commit --message "$TITLE" -- nix/flake.lock
+          git push --force origin "$BRANCH"
+
+          api() {
+            curl --fail-with-body --silent --show-error \
+              -H "Authorization: token $TOKEN" \
+              -H "Content-Type: application/json" "$@"
+          }
+
+          open=$(api "$API/pulls?state=open&limit=50" |
+            jq --arg b "$BRANCH" '[.[] | select(.head.ref == $b)] | length')
+          if [ "$open" -gt 0 ]; then
+            echo "Pull request already open; the force-push refreshed it"
+            exit 0
+          fi
+
+          {
+            echo "Automated weekly \`nix flake update\`."
+            echo
+            echo '```'
+            grep -E "Updated input|→" "$RUNNER_TEMP/update.log" || true
+            echo '```'
+          } >"$RUNNER_TEMP/body.md"
+
+          jq -n --arg head "$BRANCH" --arg base "${{ github.event.repository.default_branch || 'main' }}" \
+            --arg title "$TITLE" --rawfile body "$RUNNER_TEMP/body.md" \
+            '{head: $head, base: $base, title: $title, body: $body}' |
+            api --data @- "$API/pulls"

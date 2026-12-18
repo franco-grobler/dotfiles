@@ -3,50 +3,115 @@ set export := true
 default:
     just --list
 
-# Generate Changelog
+# CHANGELOG.md is written by .forgejo/workflows/release.yaml on every merge to
+# main, so this only prints -- a local rewrite would conflict with the release
+# commit.
+#
+# Preview the changelog section the next release will get.
 [group('Chores')]
-generate-changelog:
-    git cliff -r .
+preview-changelog:
+    git cliff -r . --unreleased --bump --strip header --output -
 
-# Add pre-push hook
+# Install the git hooks (also done automatically by entering the dev shell).
 [group('Git')]
 add-hooks:
-    cp pre-push.sh .git/hooks/pre-push
-
-# Remove all symlinks
-[group('Stow')]
-unlink:
-    stow -D .
-
-# Update home manager.
-[group('Nix')]
-[working-directory("nix")]
-nix-switch:
     #!/usr/bin/env bash
     set -euo pipefail
-    . ../_scripts/set_nix_envs.sh
-    echo "Update nix config with: "
-    printenv | grep "^NIX[^_]"
-    nix build ".#${NIXCONFIG}.${NIXNAME}.system"
-    sudo ./result/sw/bin/darwin-rebuild switch --flake "$(pwd)#${NIXNAME}"
+    nix develop ./nix --command true
+    echo "hooks installed"
 
-# Test home manager flake.
+# Write every 1Password SSH key to ~/.ssh/<host>/key.pub, hosts from item URLs.
+[group('Git')]
+ssh-keys:
+    @_scripts/ssh_keys.sh
+
+# Show which flake output this machine resolves to.
 [group('Nix')]
-[working-directory("nix")]
-nix-test:
+nix-target:
     #!/usr/bin/env bash
-    set -euxo pipefail
-    . ../_scripts/set_nix_envs.sh
-    echo "Test nix config with: "
-    printenv | grep "^NIX[^_]"
-    nix build ".#${NIXCONFIG}.${NIXNAME}.system"
-    sudo ./result/sw/bin/darwin-rebuild test --flake "$(pwd)#${NIXNAME}"
+    set -euo pipefail
+    . ./_scripts/set_nix_envs.sh
+    echo "${NIXCONFIG}.${NIXNAME}"
 
-# Update system flake lockfile.
+# Build this host's configuration without activating it.
+[group('Nix')]
+nix-build:
+    @_scripts/nix_build.sh
+
+# Activate this host's configuration.
+[group('Nix')]
+nix-switch:
+    @_scripts/nix_switch.sh
+
+# Dry run: build this host and run its activation checks, without activating.
+[group('Nix')]
+nix-test:
+    @_scripts/nix_test.sh
+
+# Check whether a newer Determinate Nix is available (never upgrades).
+[group('Nix')]
+nix-upgrade-check:
+    -@_scripts/nix_upgrade_check.sh
+
+# Evaluate every host, not just this one.
 [group('Nix')]
 [working-directory("nix")]
+nix-check:
+    nix flake check
+
+# Format every nix file in the repo.
+[group('Nix')]
+[working-directory("nix")]
+nix-fmt:
+    nix fmt
+
+# Raise nix's GitHub fetch rate limit, once per machine.
+[group('Nix')]
+nix-token item="op://3qgfzteicksd5qcf74e5wphy7q/4hrgqattsgtiqhrvqd7l5jbese/credential":
+    @_scripts/nix_token.sh "{{ item }}"
+
+# Regenerate this machine's hardware-configuration.nix (run on the linux host).
+[group('Nix')]
+nix-hardware host="":
+    @_scripts/nix_hardware.sh "{{ host }}"
+
+# Update system flake lockfile and Neovim plugin lockfile.
+[group('Nix')]
 nix-update:
-    brew update
-    mas upgrade
-    nix flake update
+    command -v brew >/dev/null 2>&1 && brew update || true
+    command -v mas >/dev/null 2>&1 && mas upgrade || true
+    nix flake update --flake ./nix
     git add-and-commit nix/flake.lock "chore(nix): update nix flake lockfile" || true
+    nvim --headless "+Lazy! sync" +qa
+    git add-and-commit nvim/lazy-lock.json "chore(nvim): update lazy lockfile" || true
+
+# First run on a fresh machine, before darwin-rebuild/nixos-rebuild exist.
+[group('Nix')]
+nix-bootstrap:
+    @_scripts/nix_bootstrap.sh
+
+# Remove symlinks left in ~/.config by the old stow setup.
+[group('Nix')]
+stow-clean:
+    @_scripts/stow_clean.sh
+
+# Serve the docs book with live reload.
+[group('Docs')]
+[working-directory("docs")]
+docs:
+    mdbook serve --open
+
+# Build the docs book into docs/book/.
+[group('Docs')]
+[working-directory("docs")]
+docs-build:
+    mdbook build
+
+# Set up Claude Code MCP servers.
+[group('Dev')]
+claude-setup:
+    #!/usr/bin/env bash
+    if command -v claude >/dev/null; then
+      claude mcp list 2>/dev/null | grep -q '^figma-desktop' ||
+        claude mcp add --scope user --transport http figma-desktop http://127.0.0.1:3845/mcp
+    fi

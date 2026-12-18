@@ -1,0 +1,7 @@
+# OAuth client ids for `fj auth login`, one `<host> <client id>` per line.
+#
+# fj already knows codeberg.org, code.forgejo.org and a handful of others; add a
+# line here for any other instance after registering an OAuth2 application on it
+# (Settings -> Applications) with redirect URI http://127.0.0.1:26218/.
+#
+forgejo.apps.lab.bamboo.grobler.fyi c7d3d17e-038e-49be-8f8a-7b43e0fc6529 # Homelab

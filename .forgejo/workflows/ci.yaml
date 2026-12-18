@@ -1,0 +1,81 @@
+name: Continuous Integration
+
+# Pull requests only. Building a host on every push to every branch is minutes
+# of runner time per `git push` on work nobody is reviewing yet, and the checks
+# that matter are the ones gating a merge.
+#
+# The trade is that a commit pushed straight to `main` is not checked by CI --
+# the pre-commit hook and `just nix-check` are what cover that locally.
+# `workflow_dispatch` stays as the manual escape hatch; it never fires on its
+# own.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# builder's Nix (homelab-infra ADR 0038): the runner mounts builder's store
+# read-only at /nix and every build goes through its daemon, so nothing is
+# installed and whatever a previous run built or fetched is already there.
+env:
+  NIX_REMOTE: daemon
+  NIX_CONFIG: extra-experimental-features = nix-command flakes
+
+jobs:
+  check:
+    # builder, not the cluster's `k8s` pods: building a NixOS host wants the
+    # warm store, and a pod would fetch the whole closure again every run.
+    #
+    # Linux only. There is no macOS runner, so the darwin hosts are evaluated
+    # (last step) but not built -- `just nix-check` on a mac covers the build.
+    name: linux
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      # Fails here, not halfway through, on a runner without builder's store.
+      - name: Use builder's Nix
+        run: |
+          test -S /nix/var/nix/daemon-socket/socket
+          echo /nix/var/nix/profiles/default/bin >>"$GITHUB_PATH"
+
+      # Repo-wide: treefmt's root is the git repo, not the flake directory.
+      - name: Check formatting
+        working-directory: nix
+        run: nix fmt -- --ci
+
+      # Builds every host for this runner's system (nix/modules/flake/checks.nix),
+      # plus the nix lints (statix, deadnix). The same command developers run
+      # locally.
+      - name: Flake check
+        working-directory: nix
+        run: nix flake check --print-build-logs
+
+      # Cheap proof that the hosts this runner can't build -- the macs -- still
+      # evaluate and that every file they reference exists. Evaluation is
+      # cross-platform even where building is not.
+      - name: Evaluate every host
+        working-directory: nix
+        run: |
+          for class in darwinConfigurations nixosConfigurations; do
+            hosts=$(nix eval --raw ".#${class}" \
+              --apply 'c: builtins.concatStringsSep " " (builtins.attrNames c)')
+            for host in $hosts; do
+              echo "::group::${class}.${host}"
+              case "$class" in
+                darwinConfigurations)
+                  nix eval --raw ".#${class}.\"${host}\".system.drvPath" ;;
+                nixosConfigurations)
+                  nix eval --raw ".#${class}.\"${host}\".config.system.build.toplevel.drvPath" ;;
+              esac
+              echo
+              echo "::endgroup::"
+            done
+          done

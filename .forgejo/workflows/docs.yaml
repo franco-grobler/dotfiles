@@ -1,0 +1,62 @@
+name: Docs
+
+# Builds the mdbook in docs/ whenever it changes on `main`, and force-pushes
+# the result to the `pages` branch as a single commit with no history.
+#
+# The push mirror carries `pages` to GitHub, which serves it at
+# https://franco-grobler.github.io/dotfiles/ (docs/book.toml's site-url).
+# One-time setup there: Settings -> Pages -> Source = "Deploy from a branch",
+# branch `pages`, folder `/ (root)`.
+#
+# The `paths` filter covers nix/README.md too: docs/src/architecture.md
+# includes it, so an edit there changes the published book.
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/**
+      - nix/README.md
+      - .forgejo/workflows/docs.yaml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One publish at a time, and never cancel one halfway through a push.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build and publish
+    # The cluster's single-use pods (homelab-infra ADR 0042): mdbook is one
+    # binary from the lab's Nix cache, no warm store needed.
+    runs-on: k8s
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      # mdbook comes from the nixpkgs pinned in nix/flake.lock, so CI uses the
+      # same version as `just docs` in the dev shell.
+      - name: Build the book
+        run: nix shell --inputs-from ./nix nixpkgs#mdbook --command mdbook build docs
+
+      # A fresh repository in the build output, so `pages` never carries
+      # history -- each publish replaces the last one outright.
+      - name: Push to the pages branch
+        env:
+          TOKEN: ${{ github.token }}
+        working-directory: docs/book
+        run: |
+          set -euo pipefail
+          # GitHub Pages would otherwise run Jekyll over it and drop files
+          # whose names start with an underscore.
+          touch .nojekyll
+          git init --quiet --initial-branch pages
+          git config user.name "forgejo-actions[bot]"
+          git config user.email "forgejo-actions@noreply.localhost"
+          git add --all
+          git commit --quiet --message "docs: publish ${GITHUB_SHA::7}"
+          remote="${GITHUB_SERVER_URL/:\/\//://x-access-token:${TOKEN}@}/${GITHUB_REPOSITORY}.git"
+          git push --force --quiet "$remote" pages
