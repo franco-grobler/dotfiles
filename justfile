@@ -38,10 +38,15 @@ nix-target:
 nix-build:
     @_scripts/nix_build.sh
 
-# Activate this host's configuration.
+# Show what switching would change (packages, macOS settings, Homebrew).
 [group('Nix')]
-nix-switch:
-    @_scripts/nix_switch.sh
+nix-diff:
+    @_scripts/nix_diff.sh
+
+# Show what will change, ask, then activate this host (`--yes` skips the ask).
+[group('Nix')]
+nix-switch *args:
+    @_scripts/nix_switch.sh {{ args }}
 
 # Dry run: build this host and run its activation checks, without activating.
 [group('Nix')]

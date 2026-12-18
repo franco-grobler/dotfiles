@@ -7,7 +7,8 @@ Run these from the repo root. `just` with no arguments lists them all.
 | `just nix-target`        | Shows which flake output this machine resolves to                   |
 | `just nix-build`         | Builds this host without activating it                              |
 | `just nix-test`          | Dry run: builds and runs activation checks (`darwin-rebuild check`) |
-| `just nix-switch`        | Activates this host's configuration                                 |
+| `just nix-diff`          | Shows what switching would change, without switching                |
+| `just nix-switch`        | Shows the same diff, asks, then activates (`--yes` to skip asking)  |
 | `just nix-upgrade-check` | Checks whether a newer Determinate Nix is available                 |
 | `just nix-check`         | `nix flake check`: builds every host, plus statix and deadnix       |
 | `just nix-fmt`           | Formats the whole repo with treefmt                                 |

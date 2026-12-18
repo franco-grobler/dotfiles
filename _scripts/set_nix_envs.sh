@@ -34,3 +34,10 @@ case "$os" in
     exit 1
     ;;
 esac
+
+# The flake attribute that builds this host, relative to nix/.
+case "$NIXCONFIG" in
+  darwinConfigurations) export NIXATTR=".#${NIXCONFIG}.${NIXNAME}.system" ;;
+  nixosConfigurations) export NIXATTR=".#${NIXCONFIG}.${NIXNAME}.config.system.build.toplevel" ;;
+  homeConfigurations) export NIXATTR=".#${NIXCONFIG}.${NIXNAME}.activationPackage" ;;
+esac
