@@ -4,6 +4,7 @@
 
 # Setting up a Mac
 
+- [Replacing a Mac](new-mac/replacing.md)
 - [Before you start](new-mac/prerequisites.md)
 - [Bootstrap](new-mac/bootstrap.md)
 - [After the first switch](new-mac/after-switch.md)

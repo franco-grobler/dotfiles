@@ -1,9 +1,10 @@
 # Dotfiles
 
 Nix owns almost everything here. `nix/` is a [dendritic] flake-parts
-configuration covering three machines — a personal MacBook Air, a work MacBook,
-and a linux desktop — that share as much or as little as each one needs. See
-[`nix/README.md`](nix/README.md) for the architecture.
+configuration covering the machines I use — a personal MacBook Pro (and the
+MacBook Air it replaces), a work MacBook, and a linux desktop — that share as
+much or as little as each one needs. See [`nix/README.md`](nix/README.md) for
+the architecture.
 
 [dendritic]: https://github.com/mightyiam/dendritic
 

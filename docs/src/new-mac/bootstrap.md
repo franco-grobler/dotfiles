@@ -21,14 +21,16 @@ nix run nixpkgs#just -- nix-bootstrap
 `nix-target` should print `darwinConfigurations.<your host>`. If it does not, go
 back to [Before you start](prerequisites.md#1-the-machine-needs-a-host-file).
 
-## Expect the first switch to stop on `/etc/nix/nix.custom.conf`
+## The first switch may stop on `/etc/nix/nix.custom.conf`
 
 The Determinate installer writes `/etc/nix/nix.custom.conf`. nix-darwin will not
 replace an `/etc` file it does not recognise, so on a new Mac activation aborts
 with **"Unexpected files in /etc"**.
 
-To fix it, add the file's hash to `knownSha256Hashes` in
-`nix/modules/darwin/system/nix-daemon.nix`:
+The installer writes the same file for the same username, so a Mac for an
+account that is already listed (such as `francogrobler`) should not stop here.
+If it does, the installer wrote something different; add the file's hash to
+`knownSha256Hashes` in `nix/modules/darwin/system/nix-daemon.nix`:
 
 ```bash
 shasum -a 256 /etc/nix/nix.custom.conf
@@ -36,7 +38,7 @@ shasum -a 256 /etc/nix/nix.custom.conf
 
 ```nix
 knownSha256Hashes = [
-  # Francos-MacBook-Air
+  # Francos-MacBook-Air, Francos-MacBook-Pro (same user, same file)
   "afae59aee64e05709962ccbeef2efd48c6cbc80f4e65fce03f0a05c303914959"
   # <new host>
   "<the hash you just printed>"

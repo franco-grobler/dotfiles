@@ -6,14 +6,16 @@ be listed by hand, and a file's location gives it its name.
 
 | Host                  | Class  | Takes                                                   |
 | --------------------- | ------ | ------------------------------------------------------- |
-| `Francos-MacBook-Air` | darwin | base, dev, terminal, monitor, **personal**              |
+| `Francos-MacBook-Pro` | darwin | base, dev, terminal, monitor, **personal**              |
+| `Francos-MacBook-Air` | darwin | same as the Pro; kept until the Air is handed off       |
 | `CSLGPKPMH9Y4X`       | darwin | base, dev, terminal, **work**                           |
 | `nixos-x8664`         | nixos  | base, dev, terminal, monitor, **desktop**, **personal** |
 
 This book covers:
 
-- **Setting up a Mac**: what to install before nix, the bootstrap, the steps
-  that come after the first switch, and what is different on the work MacBook.
+- **Setting up a Mac**: what to carry off the old Mac, what to install before
+  nix, the bootstrap, the steps that come after the first switch, and what is
+  different on the work MacBook.
 - **Reference**: the day-to-day `just` recipes and how the module tree is put
   together.
 

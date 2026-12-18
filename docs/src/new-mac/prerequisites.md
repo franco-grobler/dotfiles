@@ -13,8 +13,18 @@ the Mac's own hostname:
 scutil --get LocalHostName
 ```
 
-If no host file matches that name, either add or rename one (see [Adding a
-host](#adding-a-host)) or override the lookup for each command with
+Setup Assistant usually names a Mac after the account (`Francos-MacBook-Pro`),
+but it can just as easily come up as `MacBook-Pro`, or as `…-2` if another Mac
+on the network already uses the name. If it does not match the host file, set it
+before bootstrapping:
+
+```bash
+sudo scutil --set LocalHostName Francos-MacBook-Pro
+```
+
+From then on every switch pins it to the host file's name
+(`darwin/system/host-name.nix`). If no host file matches at all, add one (see
+[Adding a host](#adding-a-host)), or override the lookup for each command with
 `NIXNAME=<host> just …`.
 
 ## 2. The account name must match
@@ -24,6 +34,7 @@ account. Check that `whoami` returns the same name:
 
 | Host                  | Account          |
 | --------------------- | ---------------- |
+| `Francos-MacBook-Pro` | `francogrobler`  |
 | `Francos-MacBook-Air` | `francogrobler`  |
 | `CSLGPKPMH9Y4X`       | `franco.grobler` |
 
@@ -65,19 +76,36 @@ and `op read`. Before bootstrapping:
 ## 6. Clone the repo to `~/dotfiles`
 
 `dotfiles.root` defaults to `~/dotfiles`. Neovim, Claude and colima configs
-symlink back into the working copy, so the clone has to be there. SSH is not set
-up yet, so clone over HTTPS:
+symlink back into the working copy, so the clone has to be there.
+
+The canonical repo is on the homelab Forgejo; GitHub is a push mirror of it, so
+it has whatever `main` had at the last push. SSH is not set up yet, and the
+mirror is public and reachable from anywhere, so clone it over HTTPS:
 
 ```bash
 git clone https://github.com/franco-grobler/dotfiles.git ~/dotfiles
 ```
 
-Switch the remote to SSH [after the first switch](after-switch.md).
+Point the remote back at Forgejo [after the first
+switch](after-switch.md#ssh-keys). Do not push to the mirror: the next push from
+Forgejo overwrites it.
 
 ## Adding a host
 
 A new Mac is one file. Copy the closest existing host in
 `nix/modules/darwin/hosts/`, name it after the machine's `LocalHostName`, and
-change `dotfiles.users` and the module list. Nothing else needs editing:
-`configurations.nix` picks it up, and `home-configurations.nix` derives a
-stand-alone `homeConfigurations."<user>@<host>"` from it.
+change `dotfiles.users` and the module list. `configurations.nix` picks it up,
+and `home-configurations.nix` derives a stand-alone
+`homeConfigurations."<user>@<host>"` from it.
+
+Outside the host file:
+
+- **`nix.custom.conf` hash**: only for a new username. The installer writes the
+  same file for the same account, so a Mac for `francogrobler` reuses the
+  existing hash (see
+  [Bootstrap](bootstrap.md#the-first-switch-may-stop-on-etcnixnixcustomconf)).
+- **The host tables**: `docs/src/introduction.md`, `nix/README.md` and the
+  account table above.
+
+When a Mac replaces another, keep the old host file until the old Mac is handed
+off, so it can still switch. See [Replacing a Mac](replacing.md).

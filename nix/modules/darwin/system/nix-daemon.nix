@@ -27,7 +27,8 @@ in
     # that machine's `shasum -a 256 /etc/nix/nix.custom.conf` to this list. The
     # displaced file is kept as nix.custom.conf.before-nix-darwin.
     knownSha256Hashes = [
-      # Francos-MacBook-Air
+      # Francos-MacBook-Air, and expected for Francos-MacBook-Pro: the
+      # installer writes the same file for the same username (`francogrobler`).
       "afae59aee64e05709962ccbeef2efd48c6cbc80f4e65fce03f0a05c303914959"
       # CSLGPKPMH9Y4X -- the installer's file is the same three lines on every
       # mac with only the username changed, so this is that template with

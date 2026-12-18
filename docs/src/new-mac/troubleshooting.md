@@ -3,13 +3,20 @@
 ## `flake does not provide attribute darwinConfigurations.<name>`
 
 The hostname has no matching host file. Run `just nix-target` to see what this
-machine resolves to, then rename the host file or prefix the command with
-`NIXNAME=<host>`.
+machine resolves to. Usually the Mac renamed itself (`MacBook-Pro`, or `…-2`
+after a clash on the network) and the host file is fine; switch once with the
+right name and the switch pins it back:
+
+```bash
+NIXNAME=Francos-MacBook-Pro just nix-switch
+```
+
+If the Mac really has a new name, rename the host file instead.
 
 ## `Unexpected files in /etc`
 
-This is normal on a new Mac. See
-[Bootstrap](bootstrap.md#expect-the-first-switch-to-stop-on-etcnixnixcustomconf).
+Expected on a Mac for a new username. See
+[Bootstrap](bootstrap.md#the-first-switch-may-stop-on-etcnixnixcustomconf).
 
 ## `Too many authentication failures` over SSH
 

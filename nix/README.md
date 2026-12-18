@@ -110,7 +110,7 @@ home/
 darwin/                 base homebrew users home-manager
 ├── system/             nix-daemon locale macos-defaults touch-id
 ├── profile/            personal work
-└── hosts/              Francos-MacBook-Air CSLGPKPMH9Y4X
+└── hosts/              Francos-MacBook-Pro Francos-MacBook-Air CSLGPKPMH9Y4X
 
 nixos/                  base users home-manager docker networking ssh
 ├── system/             nix-daemon locale
@@ -163,7 +163,8 @@ declaration rather than a grep. See `darwin/users.nix`.
 
 | Host                  | Class  | Takes                                                              |
 | --------------------- | ------ | ------------------------------------------------------------------ |
-| `Francos-MacBook-Air` | darwin | base, dev, terminal, monitor, **personal**                         |
+| `Francos-MacBook-Pro` | darwin | base, dev, terminal, monitor, **personal**                         |
+| `Francos-MacBook-Air` | darwin | same as the Pro; kept until the Air is handed off                  |
 | `CSLGPKPMH9Y4X`       | darwin | base, dev, terminal, **work** — no `monitor`, no personal identity |
 | `nixos-x8664`         | nixos  | base, dev, terminal, monitor, **desktop**, **personal**            |
 

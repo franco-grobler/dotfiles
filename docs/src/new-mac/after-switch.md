@@ -28,12 +28,20 @@ Each profile can steer it with two settings (see `nix/modules/home/core/ssh/`):
 If two keys claim a host and neither setting settles it, the recipe leaves that
 host alone, names both items and exits with an error.
 
-Check that it works, then switch the repo to SSH:
+Check that it works, then point the repo at Forgejo, the canonical remote. It
+was cloned from the GitHub mirror, which Forgejo overwrites on every push, so
+nothing should be pushed there:
 
 ```bash
 ssh -T git@github.com
-git -C ~/dotfiles remote set-url origin git@github.com:franco-grobler/dotfiles.git
+ssh -T git@git.apps.lab.bamboo.grobler.fyi
+git -C ~/dotfiles remote set-url origin ssh://git@git.apps.lab.bamboo.grobler.fyi/franco-grobler/dotfiles.git
+git -C ~/dotfiles fetch origin
 ```
+
+Forgejo is only reachable from the homelab network or over its VPN. If the
+Forgejo check fails with too many authentication failures, the key's 1Password
+item is missing the host as a URL; add it and run `just ssh-keys` again.
 
 ## Git hooks
 

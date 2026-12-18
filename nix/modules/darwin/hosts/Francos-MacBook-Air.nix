@@ -1,4 +1,6 @@
-# Personal MacBook Air (aarch64).
+# Personal MacBook Air (aarch64). Being replaced by Francos-MacBook-Pro;
+# delete this file, its nix.custom.conf hash comment and its rows in the docs
+# once the Air is handed off.
 {
   features,
   home,
