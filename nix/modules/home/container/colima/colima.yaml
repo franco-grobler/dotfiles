@@ -150,6 +150,12 @@ forwardAgent: false
 # Colima default behaviour: buildkit enabled
 # Default: {}
 docker:
+  # Lab package proxy (homelab-infra ADR 0046). It mirrors Docker Hub only, and
+  # Docker falls back to docker.io by itself when it is unreachable.
+  # To disable it, remove this entry and run `colima restart`. A one-off pull can
+  # skip it by naming the registry: docker pull docker.io/library/x
+  registry-mirrors:
+    - https://pkgs.k8s.lab.bamboo.grobler.fyi
   builder:
     gc:
       defaultKeepStorage: 20GB

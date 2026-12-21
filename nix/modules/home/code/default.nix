@@ -6,6 +6,7 @@
     neovim
     languages
     pnpm
+    package-proxy
     octave
     posting
     lazysql
