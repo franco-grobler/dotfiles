@@ -97,15 +97,16 @@ in
         target = "file";
       };
       trackpad = {
-        # Silent clicking.
-        ActuationStrength = 0;
+        # Normal (not silent) haptic click.
+        ActuationStrength = 1;
         Clicking = true;
         # Tap-to-drag, with drag lock: the drag continues after lifting until
         # the next tap.
         DragLock = true;
         Dragging = true;
-        FirstClickThreshold = 1;
-        SecondClickThreshold = 1;
+        # Firm click pressure.
+        FirstClickThreshold = 2;
+        SecondClickThreshold = 2;
         TrackpadRightClick = true;
         TrackpadThreeFingerDrag = false;
         TrackpadThreeFingerTapGesture = 0;
