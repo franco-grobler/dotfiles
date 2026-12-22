@@ -26,6 +26,7 @@
 
     casks = [
       "claude"
+      "creality-print"
       "drawio"
       "freecad"
       {
