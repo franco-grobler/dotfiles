@@ -111,6 +111,12 @@ in
       signing.key = signingKey;
     };
 
+    # Shell history syncs to the lab's own Atuin server (homelab-infra,
+    # kubernetes/argocd/atuin), as franco-grobler: personal machines only, so
+    # work history never reaches the lab. History is encrypted before it
+    # leaves; a new machine needs `atuin login` with the key in 1Password.
+    atuin.settings.sync_address = "https://atuin.apps.lab.bamboo.grobler.fyi";
+
     # Each attribute name is the `Host` pattern itself, and the address it
     # resolves to goes in `hostname`. A `host = ...` key here would be written
     # out verbatim as a `host` line, which ssh_config reads as the start of a
