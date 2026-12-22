@@ -32,6 +32,10 @@
           "clear"
         ];
       };
+      # The lab's own sync server (homelab-infra, kubernetes/argocd/atuin), not
+      # Atuin's public one. History is encrypted here before it leaves; a new
+      # machine needs `atuin login` with the key kept in 1Password.
+      sync_address = "https://atuin.apps.lab.bamboo.grobler.fyi";
       sync.records = true;
     };
   };
