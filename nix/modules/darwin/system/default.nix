@@ -6,6 +6,7 @@
     nix-daemon
     locale
     macos-defaults
+    proxy-discovery
     touch-id
     zsh
   ];
