@@ -34,7 +34,7 @@ account. Check that `whoami` returns the same name:
 
 | Host                  | Account          |
 | --------------------- | ---------------- |
-| `Francos-MacBook-Pro` | `francogrobler`  |
+| `Francos-MacBook-Pro` | `franco-grobler` |
 | `Francos-MacBook-Air` | `francogrobler`  |
 | `CSLGPKPMH9Y4X`       | `franco.grobler` |
 
@@ -63,9 +63,9 @@ and `op read`. Before bootstrapping:
 
 1. Install the 1Password app **into `/Applications`**. Git's signer is hardcoded
    to `/Applications/1Password.app/Contents/MacOS/op-ssh-sign`
-   (`nix/modules/home/vcs/git.nix`), but the brew casks install into
-   `~/Applications`. Install 1Password by hand first, and after the switch check
-   that `/Applications/1Password.app` is still the copy you use.
+   (`nix/modules/home/vcs/git.nix`). The `1password` cask installs there too
+   (unlike the other casks, which go to `~/Applications`), but install it by
+   hand first so you can set it up before the switch.
 2. Sign in to every account you need.
 3. In **Settings → Developer**, turn on **Use the SSH agent** and **Integrate
    with 1Password CLI**.

@@ -12,7 +12,6 @@
     nautilus
     pavucontrol
     valgrind
-    vial
     zathura
   ];
 }

@@ -1,7 +1,8 @@
 # Work MacBook (aarch64). Same toolchain as the personal mac, different identity
 # and app set — note it takes `dev` but not `personal`.
 #
-# The account is `franco.grobler` here; the personal hosts use `francogrobler`.
+# The account is `franco.grobler` here; the personal hosts use `francogrobler`
+# (Air) and `franco-grobler` (Pro).
 # That difference is why nothing in the tree hardcodes a username -- it all
 # comes back out of `dotfiles.users`.
 #

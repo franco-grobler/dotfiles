@@ -23,7 +23,6 @@
       "skim"
       "sonarqube-cli"
       "tailscale-app"
-      "vial"
     ];
   };
 }

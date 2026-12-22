@@ -16,7 +16,12 @@
     ];
 
     casks = [
-      "1password"
+      {
+        # In /Applications (not ~/Applications): git's commit signer is
+        # hardcoded to /Applications/1Password.app (home/vcs/git.nix).
+        name = "1password";
+        args.appdir = "/Applications";
+      }
       "claude-code"
       "figma"
       "ghostty"

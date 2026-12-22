@@ -38,7 +38,7 @@ shasum -a 256 /etc/nix/nix.custom.conf
 
 ```nix
 knownSha256Hashes = [
-  # Francos-MacBook-Air, Francos-MacBook-Pro (same user, same file)
+  # Francos-MacBook-Air (`francogrobler`)
   "afae59aee64e05709962ccbeef2efd48c6cbc80f4e65fce03f0a05c303914959"
   # <new host>
   "<the hash you just printed>"

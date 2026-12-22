@@ -7,7 +7,8 @@ is different.
 
 `nix/modules/darwin/hosts/CSLGPKPMH9Y4X.nix`:
 
-- **Account**: `franco.grobler`. The personal hosts use `francogrobler`.
+- **Account**: `franco.grobler`. The personal hosts use `francogrobler` (Air)
+  and `franco-grobler` (Pro).
 - **Home modules**: `base`, `dev`, `terminal`, `work`. It leaves out `monitor`
   and the personal identity.
 - **System modules**: `base` and `work`. `darwin/profile/work/default.nix` adds
@@ -54,6 +55,6 @@ The casks install into `~/Applications` (`caskArgs.appdir`), so you can end up
 with two copies. Remove the old copies from `/Applications` before the switch
 (but not 1Password), or remove the duplicates afterwards.
 
-1Password has to stay in `/Applications`. After the switch, check that
-`/Applications/1Password.app` still exists. See [Before you
+1Password has to stay in `/Applications`; its cask installs there, not in
+`~/Applications`. See [Before you
 start](prerequisites.md#5-install-and-set-up-1password).

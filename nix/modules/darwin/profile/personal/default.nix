@@ -28,7 +28,11 @@
       "claude"
       "drawio"
       "freecad"
-      "google-gemini"
+      {
+        # Ships without a checksum, so it can't meet the global require_sha.
+        name = "google-gemini";
+        args.require_sha = false;
+      }
       {
         # Personal only: the work mac gets Chrome from MDM in /Applications.
         # Ships without a checksum, so it can't meet the global require_sha.
@@ -44,7 +48,6 @@
       "keka"
       "skim"
       "qmk-toolbox"
-      "vial"
     ];
 
     masApps = {
