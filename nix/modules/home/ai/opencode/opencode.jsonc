@@ -2,18 +2,39 @@
   "$schema": "https://opencode.ai/config.json",
   "lsp": true,
   "mcp": {
-    "figma-desktop": {
-      "type": "remote",
-      "url": "http://127.0.0.1:3845/mcp",
-      "enabled": true,
+    "servers": {
+      "figma-desktop": {
+        "type": "remote",
+        "url": "http://127.0.0.1:3845/mcp",
+      },
+      // Mirrors `mcpServers` in ../claude/settings.json.
+      "freecad": {
+        "type": "local",
+        "command": ["uvx", "freecad-mcp"],
+      },
+      // Bundled with the Claude Code plugins of the same name.
+      "chrome-devtools": {
+        "type": "local",
+        "command": ["npx", "-y", "chrome-devtools-mcp@latest"],
+      },
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "-y", "@playwright/mcp@latest"],
+      },
+      "coderabbit": {
+        "type": "remote",
+        "url": "https://mcp.coderabbit.ai/",
+        "oauth": {
+          "scope": "connection account:read usage:read pull_requests:read review",
+        },
+      },
     },
   },
-  "permission": {
-    "bash": {
-      "git commit": "deny",
-      "git commit *": "deny",
-      "git push": "deny",
-      "git push *": "deny",
-    },
-  },
+  // Anything unlisted is allowed by default, except .env reads, which ask.
+  // The last matching rule wins.
+  "permissions": [
+    { "action": "shell", "resource": "gh pr merge *", "effect": "ask" },
+    { "action": "shell", "resource": "git-cliff *", "effect": "ask" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+  ],
 }

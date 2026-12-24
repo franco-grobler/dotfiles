@@ -6,4 +6,8 @@
 
   xdg.configFile."opencode/opencode.jsonc".source =
     config.lib.file.mkOutOfStoreSymlink "${config.dotfiles.root}/nix/modules/home/ai/opencode/opencode.jsonc";
+
+  # Terminal client settings; opencode writes to this file from its TUI.
+  xdg.configFile."opencode/cli.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.dotfiles.root}/nix/modules/home/ai/opencode/cli.json";
 }
