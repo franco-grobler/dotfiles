@@ -58,10 +58,19 @@ in
       # while it is still the default, so unset it first or the stale value
       # survives the reload.
       activation.reloadTmux = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-        if ${lib.getExe pkgs.tmux} has-session 2>/dev/null; then
-          run ${lib.getExe pkgs.tmux} set-option -gu default-command || true
-          run ${lib.getExe pkgs.tmux} source-file ${lib.escapeShellArg "${tmuxConfigDir}/tmux.conf"} || true
-        fi
+        (
+          # A darwin-rebuild switch runs this with TERM=unknown, and tmux won't
+          # even talk to a running server with a terminal it doesn't know.
+          export TERM=dumb
+          if tmuxError=$(${lib.getExe pkgs.tmux} has-session 2>&1); then
+            run ${lib.getExe pkgs.tmux} set-option -gu default-command || true
+            run ${lib.getExe pkgs.tmux} source-file ${lib.escapeShellArg "${tmuxConfigDir}/tmux.conf"} || true
+          else
+            # Normal when tmux isn't running. Printed anyway: a skipped reload
+            # leaves a running server on the old config.
+            echo "tmux config not reloaded: ''${tmuxError:-has-session failed}" >&2
+          fi
+        )
       '';
     };
 
