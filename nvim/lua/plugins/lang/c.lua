@@ -7,7 +7,7 @@
 --
 --     packages = [ pkgs.clang-tools ];   # clangd + clang-format
 --
--- codelldb is not installed, so there is no debugging; see core/lsp.lua.
+-- The debugger, codelldb, is global: nix installs it for Rust as well.
 return {
   { import = "lazyvim.plugins.extras.lang.clangd" },
 
@@ -18,5 +18,14 @@ return {
         clangd = { mason = false },
       },
     },
+  },
+
+  -- codelldb listens on IPv4 only, and the extra connects to `localhost`,
+  -- which macOS resolves to ::1 first.
+  {
+    "mfussenegger/nvim-dap",
+    opts = function()
+      require("dap").adapters.codelldb.host = "127.0.0.1"
+    end,
   },
 }

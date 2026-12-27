@@ -1,6 +1,9 @@
+{ pkgs, ... }:
 {
   xdg.configFile = {
     "alacritty/alacritty.toml".source = ./alacritty.toml;
-    "alacritty/themes/google.toml".source = ./themes/google.toml;
+    # Kept in sync with the Neovim colorscheme, like core/bat.nix.
+    "alacritty/themes/tokyonight_moon.toml".source =
+      "${pkgs.vimPlugins.tokyonight-nvim}/extras/alacritty/tokyonight_moon.toml";
   };
 }

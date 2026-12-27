@@ -6,6 +6,21 @@
   pkgs,
   ...
 }:
+let
+  adapter = pkgs.vscode-extensions.vadimcn.vscode-lldb.adapter;
+
+  # On macOS it launches programs through Apple's debugserver, which nixpkgs
+  # looks for in Xcode. These macs only have the Command Line Tools, which
+  # Homebrew needs anyway and which ship the same one.
+  codelldb =
+    if pkgs.stdenv.hostPlatform.isDarwin then
+      pkgs.writeShellScriptBin "codelldb" ''
+        export LLDB_DEBUGSERVER_PATH="''${LLDB_DEBUGSERVER_PATH-/Library/Developer/CommandLineTools/Library/PrivateFrameworks/LLDB.framework/Versions/A/Resources/debugserver}"
+        exec ${lib.getExe' adapter "codelldb"} "$@"
+      ''
+    else
+      adapter;
+in
 {
   programs.cargo = {
     enable = true;
@@ -49,5 +64,8 @@
     # The shared target-dir keeps every dependency version ever built, so it
     # only grows. `justg cargo-sweep` deletes what has not been used lately.
     cargo-sweep
+
+    # codelldb, the debugger for Rust and for C/C++ (nvim/lua/plugins/lang/c.lua).
+    codelldb
   ];
 }

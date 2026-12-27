@@ -13,10 +13,6 @@
         grace = 2;
       };
 
-      auth = {
-        "fingerprint:enabled" = true;
-      };
-
       background = [
         {
           monitor = "";

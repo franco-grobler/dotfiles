@@ -9,5 +9,8 @@
     # weekly cadence, so nixpkgs trails them by a lot.
     ty
     ruff
+
+    # debugpy-adapter, which nvim-dap-python runs.
+    python314Packages.debugpy
   ];
 }

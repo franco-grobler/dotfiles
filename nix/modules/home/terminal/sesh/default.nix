@@ -49,8 +49,8 @@ in
       inherit (toml) type;
       default = { };
       description = ''
-        sesh.toml, as nix. Each profile reads its own from profile/<name>/sesh.toml;
-        anything set elsewhere merges with it.
+        sesh.toml, as nix. The shared settings come from sesh.toml next to this
+        module; anything a profile sets merges with them.
       '';
     };
 
@@ -59,7 +59,8 @@ in
       default = [ ];
       description = ''
         Directories scanned for git repos; every worktree of each one becomes a
-        sesh session named <repo>/<worktree>. Absolute paths.
+        sesh session named <repo>/<worktree>. Absolute paths; a trailing `/*`
+        stands for every directory in there at the time of the scan.
       '';
     };
 
@@ -87,7 +88,10 @@ in
       );
     };
 
-    dotfiles.sesh.settings = lib.mkIf scanning { import = [ worktreesFile ]; };
+    dotfiles.sesh.settings = lib.mkMerge [
+      (lib.importTOML ./sesh.toml)
+      (lib.mkIf scanning { import = [ worktreesFile ]; })
+    ];
 
     # `sesh list -T` reads the tmuxinator projects straight off disk, so the
     # ones rendered by that module show up in the picker with no duplication.

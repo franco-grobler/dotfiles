@@ -25,10 +25,9 @@
 -- runtime, so it follows package upgrades. Add an entry here when importing
 -- another extra that calls get_pkg_path (svelte, angular).
 --
--- What Mason was the only source of, and is no longer installed: codelldb,
--- debugpy, js-debug-adapter and dart-debug-adapter (so dap has no adapter for
--- rust/c, python, js/ts or dart), cmakelang and cmakelint, eslint_d, tflint,
--- and a global prettier. Add them to the nix side if you want them back --
+-- What Mason was the only source of, and is no longer installed:
+-- dart-debug-adapter (so dap has no adapter for dart), cmakelang and
+-- cmakelint, eslint_d, tflint, and a global prettier. Add them to the nix side if you want them back --
 -- astro.lua already expects prettier to come from the project, not globally.
 
 -- /nix/store/<hash>-<name> of the package that puts `bin` on PATH.

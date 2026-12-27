@@ -1,6 +1,6 @@
 -- dap.core extra: nvim-dap, nvim-dap-ui, virtual text, and launch.json
--- support. Only Go (lang/go.lua) and Lua (lang/lua.lua) have a working adapter;
--- core/lsp.lua lists the ones that are not installed.
+-- support. The adapters come from nix (nix/modules/home/code/languages/); Dart
+-- is the one language here without one.
 --
 -- LazyVim binds stepping to <leader>di / <leader>do / <leader>dO -- three
 -- keystrokes per step, with `o` vs `O` deciding out vs over. Unusable while

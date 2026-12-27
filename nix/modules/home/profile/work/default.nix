@@ -12,7 +12,6 @@ in
 {
   config,
   features,
-  lib,
   pkgs,
   ...
 }:
@@ -82,12 +81,9 @@ in
     # see terminal/tmux.
     tmux.restoreOnStart = true;
 
-    # The picker: sesh.toml next to this file, plus a session for every repo +
-    # worktree under the roots. The schema is in terminal/sesh.
-    sesh = {
-      settings = lib.importTOML ./sesh.toml;
-      worktreeRoots = [ "${config.home.homeDirectory}/Code/Cloudsmiths" ];
-    };
+    # The picker gets a session for every repo + worktree under the roots. The
+    # schema is in terminal/sesh.
+    sesh.worktreeRoots = [ "${config.home.homeDirectory}/Code/Cloudsmiths" ];
   };
 
   home.packages = with pkgs; [

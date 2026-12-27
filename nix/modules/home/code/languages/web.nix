@@ -5,7 +5,7 @@
 # bottom lint and format all of it -- ts, js, json, css, html and markdown
 # alike -- so splitting only puts the toolchain in a different file from the
 # languages it serves.
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   home.packages = with pkgs; [
     nodejs
@@ -30,5 +30,11 @@
     # already fixed upstream.
     oxlint
     oxfmt
+
+    # The debugger. LazyVim runs it by the name Mason gives it.
+    (runCommand "js-debug-adapter" { } ''
+      mkdir -p $out/bin
+      ln -s ${lib.getExe' vscode-js-debug "js-debug"} $out/bin/js-debug-adapter
+    '')
   ];
 }

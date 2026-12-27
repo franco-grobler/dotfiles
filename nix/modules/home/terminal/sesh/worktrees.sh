@@ -6,6 +6,7 @@
 # checked out inside it count once however many of them `find` turns up. The
 # session is named <repo>/<worktree>, where <worktree> is the checkout's path
 # inside the repo's container (feat/jq-tasks), or just <repo> for a plain clone.
+# A ROOT ending in /* stands for every directory in it.
 # STARTUP is each session's startup_command.
 #
 # The file is replaced atomically and always exists afterwards, because sesh
@@ -70,7 +71,18 @@ emit_repo() {
   )
 }
 
+roots=()
+shopt -s nullglob
 for root in "$@"; do
+  case $root in
+    */\*) roots+=("${root%/\*}"/*/) ;;
+    *) roots+=("$root") ;;
+  esac
+done
+shopt -u nullglob
+
+for root in "${roots[@]}"; do
+  root=${root%/}
   [[ -d $root ]] || continue
   # Repos sit at most a client folder deep (Harambee/<repo>.git), and worktree
   # checkouts are never descended into: a .git inside one is pruned with it.

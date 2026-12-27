@@ -1,8 +1,8 @@
 # Nix configuration
 
-Nothing is listed anywhere. The tree *is* the configuration: files are
-discovered by `modules/flake/leaves.nix`, and where a file sits determines what
-it is called.
+Files are discovered, not registered: `modules/flake/leaves.nix` walks the tree
+and names each module after its path. What a machine *gets* is listed, in each
+group's `default.nix`, the profiles and the host files.
 
 ```
 modules/
