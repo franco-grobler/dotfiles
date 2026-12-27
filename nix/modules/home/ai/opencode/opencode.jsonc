@@ -12,14 +12,15 @@
         "type": "local",
         "command": ["uvx", "freecad-mcp"],
       },
-      // Bundled with the Claude Code plugins of the same name.
+      // Bundled with the Claude Code plugins of the same name. Pinned, so npx
+      // never runs a release minutes old; Renovate bumps them (renovate.json5).
       "chrome-devtools": {
         "type": "local",
-        "command": ["npx", "-y", "chrome-devtools-mcp@latest"],
+        "command": ["npx", "-y", "chrome-devtools-mcp@1.17.0"],
       },
       "playwright": {
         "type": "local",
-        "command": ["npx", "-y", "@playwright/mcp@latest"],
+        "command": ["npx", "-y", "@playwright/mcp@0.0.88"],
       },
       "coderabbit": {
         "type": "remote",

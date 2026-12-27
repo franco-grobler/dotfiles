@@ -7,7 +7,12 @@
 # ~/.ssh/<host>/key.pub, taking the hosts from the item's URLs, and the Match
 # block below makes ssh offer only that key whenever the file exists. The
 # private half never leaves 1Password.
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   agentPath =
     if pkgs.stdenv.hostPlatform.isDarwin then
@@ -17,6 +22,15 @@ let
 in
 {
   options.dotfiles.ssh = {
+    vaults = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ "Private" ];
+      description = ''
+        1Password vaults the ssh agent serves keys from, and `just ssh-keys`
+        reads.
+      '';
+    };
+
     keys = lib.mkOption {
       type = lib.types.attrsOf lib.types.str;
       default = { };
@@ -49,7 +63,9 @@ in
   config = {
     home.packages = [ pkgs._1password-cli ];
 
-    xdg.configFile."1Password/ssh/agent.toml".source = ./agent.toml;
+    xdg.configFile."1Password/ssh/agent.toml".source =
+      (pkgs.formats.toml { }).generate "1password-ssh-agent.toml"
+        { ssh-keys = map (vault: { inherit vault; }) config.dotfiles.ssh.vaults; };
 
     programs.ssh = {
       enable = true;

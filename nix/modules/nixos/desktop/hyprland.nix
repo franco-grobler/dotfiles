@@ -38,22 +38,8 @@
 
   services = {
     blueman.enable = true;
+    # Boots into balanced; the Waybar module switches profiles by hand.
     power-profiles-daemon.enable = true;
-  };
-
-  # power-profiles-daemon boots into balanced and has no option for a default,
-  # so pin performance once it is up. The Waybar module can still switch
-  # profiles by hand afterwards; this only decides where each boot starts.
-  systemd.services.power-profile-performance = {
-    description = "Pin power-profiles-daemon to the performance profile";
-    wantedBy = [ "multi-user.target" ];
-    after = [ "power-profiles-daemon.service" ];
-    requires = [ "power-profiles-daemon.service" ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      ExecStart = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl set performance";
-    };
   };
 
   # Nerd Font glyphs (Waybar/Walker icons) plus emoji for the Walker

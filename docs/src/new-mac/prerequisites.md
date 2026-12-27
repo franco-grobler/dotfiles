@@ -70,8 +70,8 @@ and `op read`. Before bootstrapping:
 3. In **Settings → Developer**, turn on **Use the SSH agent** and **Integrate
    with 1Password CLI**.
 4. Make sure the host's SSH keys are in a vault the agent serves.
-   `nix/modules/home/core/ssh/agent.toml` only offers keys from the **Private**
-   and **Homelab** vaults.
+   `dotfiles.ssh.vaults` sets which: **Private** on every machine, plus
+   **Homelab** on the personal ones.
 
 ## 6. Clone the repo to `~/dotfiles`
 

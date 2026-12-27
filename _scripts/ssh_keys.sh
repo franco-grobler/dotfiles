@@ -7,6 +7,7 @@
 #
 #   dotfiles.ssh.keys    host -> key. Wins over whatever 1Password says, and
 #                        adds hosts no item has a URL for (aliases).
+#   dotfiles.ssh.vaults  the vaults the agent serves.
 #   dotfiles.ssh.ignore  item ids, item titles or hosts to leave alone.
 #
 # Two different keys on one host with no override is an error: that host is
@@ -25,8 +26,8 @@ case "${NIXCONFIG}" in
   *) home="${NIXNAME}" ;;
 esac
 ref=".#homeConfigurations.\"${home}\""
-cfg=$(nix eval --json --apply 'h: { inherit (h.config.dotfiles.ssh) keys ignore; }' "$ref")
-vaults=$(sed -n 's/^vault *= *"\(.*\)"$/\1/p' "${root}/nix/modules/home/core/ssh/agent.toml")
+cfg=$(nix eval --json --apply 'h: { inherit (h.config.dotfiles.ssh) keys ignore vaults; }' "$ref")
+vaults=$(jq -r '.vaults[]' <<<"$cfg")
 
 ignored() { jq -e --arg v "$1" '.ignore | index($v) != null' <<<"$cfg" >/dev/null; }
 

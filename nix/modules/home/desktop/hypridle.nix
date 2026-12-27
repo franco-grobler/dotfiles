@@ -1,5 +1,8 @@
 # Idle management: lock after 5 minutes, turn the display off shortly after,
-# matching the Omarchy defaults. `hyprlock` is configured in hyprlock.nix.
+# matching the Omarchy defaults, then suspend after 30. Idle means no local
+# input, so an ssh session alone does not keep it awake.
+#
+# `hyprlock` is configured in hyprlock.nix.
 {
   services.hypridle = {
     enable = true;
@@ -18,6 +21,10 @@
           timeout = 330;
           on-timeout = "hyprctl dispatch dpms off";
           on-resume = "hyprctl dispatch dpms on && brightnessctl -r";
+        }
+        {
+          timeout = 1800;
+          on-timeout = "systemctl suspend";
         }
       ];
     };

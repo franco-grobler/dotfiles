@@ -39,9 +39,10 @@ is different.
 - [ ] `scutil --get LocalHostName` prints `CSLGPKPMH9Y4X`.
 - [ ] Determinate Nix and Homebrew are installed.
 - [ ] 1Password is in `/Applications` with the SSH agent and CLI integration on.
-- [ ] The work signing key (the public key in `profile/work/default.nix`) is in
-  the **Private** or **Homelab** vault, or that vault is added to
-  `core/ssh/agent.toml`.
+- [ ] The work signing key (the public key in `profile/work/default.nix`) and
+  the personal one (`profile/personal/identity.toml`) are in the **Private**
+  vault, or their vault is added to `dotfiles.ssh.vaults` in
+  `profile/work/default.nix`.
 - [ ] The repo is cloned to `~/dotfiles`.
 - [ ] [Bootstrap](bootstrap.md), then add this Mac's `nix.custom.conf` hash and
   run it again.

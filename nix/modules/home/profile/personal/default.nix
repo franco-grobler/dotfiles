@@ -183,6 +183,12 @@ in
       container = "unix:///opt/homebrew/var/run/socktainer/.socktainer/container.sock";
     };
 
+    # Homelab holds the admin key, so only these machines get it.
+    ssh.vaults = [
+      "Private"
+      "Homelab"
+    ];
+
     # The key each host authenticates with; see core/ssh/. 1Password items are
     # referenced by id because their titles collide with the login items.
     ssh.keys = {

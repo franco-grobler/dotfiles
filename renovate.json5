@@ -1,6 +1,7 @@
 {
   // Read by the homelab's Renovate instance. Covers what flake.lock does not,
-  // which today is the actions pinned in .forgejo/workflows.
+  // which today is the actions pinned in .forgejo/workflows and the npx
+  // packages in opencode.jsonc.
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: [
     "config:recommended",
@@ -12,4 +13,14 @@
   minimumReleaseAge: "7 days",
   // .forgejo/workflows/update-lock.yaml owns flake.nix and flake.lock.
   nix: { enabled: false },
+  customManagers: [
+    {
+      customType: "regex",
+      managerFilePatterns: ["/(^|/)opencode\\.jsonc$/"],
+      matchStrings: [
+        '"npx", "-y", "(?<depName>@?[^"@]+)@(?<currentValue>[0-9][^"]*)"',
+      ],
+      datasourceTemplate: "npm",
+    },
+  ],
 }
