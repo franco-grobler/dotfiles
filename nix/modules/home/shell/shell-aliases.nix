@@ -2,7 +2,7 @@
 # their tool (see just.nix).
 { pkgs, ... }:
 let
-  inherit (pkgs.stdenv) isDarwin isLinux;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
 in
 {
   home.shellAliases = {

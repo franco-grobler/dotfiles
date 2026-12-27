@@ -60,43 +60,45 @@ in
     '';
   };
 
-  # Hard-link identical files across the store; typically a quarter or more of
-  # it. Scheduled rather than `auto-optimise-store`, which races concurrent
-  # builds on macOS (NixOS/nix#7273). nix-darwin's `nix.optimise` is inert
-  # under `nix.enable = false`, hence the hand-rolled daemon pointing at
-  # Determinate's nix.
-  launchd.daemons.nix-optimise = {
-    command = "/nix/var/nix/profiles/default/bin/nix store optimise";
-    serviceConfig = {
-      StartCalendarInterval = [
-        {
-          Weekday = 1;
-          Hour = 3;
-          Minute = 0;
-        }
-      ];
-      ProcessType = "Background";
-      LowPriorityIO = true;
+  launchd.daemons = {
+    # Hard-link identical files across the store; typically a quarter or more of
+    # it. Scheduled rather than `auto-optimise-store`, which races concurrent
+    # builds on macOS (NixOS/nix#7273). nix-darwin's `nix.optimise` is inert
+    # under `nix.enable = false`, hence the hand-rolled daemon pointing at
+    # Determinate's nix.
+    nix-optimise = {
+      command = "/nix/var/nix/profiles/default/bin/nix store optimise";
+      serviceConfig = {
+        StartCalendarInterval = [
+          {
+            Weekday = 1;
+            Hour = 3;
+            Minute = 0;
+          }
+        ];
+        ProcessType = "Background";
+        LowPriorityIO = true;
+      };
     };
-  };
 
-  # Weekly GC, an hour before the optimise run so it has less to hard-link.
-  # nh.nix leaves cleanup off on darwin and `nix.gc` is inert under
-  # `nix.enable = false`, so without this nothing ever collects. Old system
-  # generations go after 14 days; project roots (.devenv, .direnv, .devbox)
-  # are never touched -- delete those directories to release them.
-  launchd.daemons.nix-gc = {
-    command = "/nix/var/nix/profiles/default/bin/nix-collect-garbage --delete-older-than 14d";
-    serviceConfig = {
-      StartCalendarInterval = [
-        {
-          Weekday = 1;
-          Hour = 2;
-          Minute = 0;
-        }
-      ];
-      ProcessType = "Background";
-      LowPriorityIO = true;
+    # Weekly GC, an hour before the optimise run so it has less to hard-link.
+    # nh.nix leaves cleanup off on darwin and `nix.gc` is inert under
+    # `nix.enable = false`, so without this nothing ever collects. Old system
+    # generations go after 14 days; project roots (.devenv, .direnv, .devbox)
+    # are never touched -- delete those directories to release them.
+    nix-gc = {
+      command = "/nix/var/nix/profiles/default/bin/nix-collect-garbage --delete-older-than 14d";
+      serviceConfig = {
+        StartCalendarInterval = [
+          {
+            Weekday = 1;
+            Hour = 2;
+            Minute = 0;
+          }
+        ];
+        ProcessType = "Background";
+        LowPriorityIO = true;
+      };
     };
   };
 

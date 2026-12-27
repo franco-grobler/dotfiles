@@ -2,11 +2,12 @@
 { features, ... }:
 {
   imports = with features; [
-    git
     gh
-    glab
-    lazygit
+    git
     git-cliff
+    glab
     jujutsu
+    lazygit
+    worktrunk
   ];
 }

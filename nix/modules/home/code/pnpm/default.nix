@@ -31,28 +31,32 @@ in
 {
   xdg.configFile."pnpm/config.yaml".source = ./config.yaml;
 
-  # Always set, even before it is resolved: npm refuses to load an .npmrc that
-  # names an undefined variable, which would break plain public installs run
-  # outside the wrappers (editors, scripts).
-  home.sessionVariables.TWEEDILL_NPM_TOKEN = "op://bamboo/Tweedill npm read/password";
+  home = {
+    # Always set, even before it is resolved: npm refuses to load an .npmrc that
+    # names an undefined variable, which would break plain public installs run
+    # outside the wrappers (editors, scripts).
+    sessionVariables.TWEEDILL_NPM_TOKEN = "op://bamboo/Tweedill npm read/password";
 
-  programs.zsh.initContent = opWrappers;
-  programs.bash.initExtra = opWrappers;
-
-  # ~/.npmrc holds other registries' auth, so leave it unmanaged and only make
-  # sure the lines are there. The auth keeps the literal ${TWEEDILL_NPM_TOKEN}:
-  # npm and pnpm expand it at read time, so the token never touches disk.
-  home.activation.tweedillNpmrc = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    for line in \
-      '@tweedill:registry=https:${tweedillRegistry}' \
-      '${tweedillRegistry}:_authToken=''${TWEEDILL_NPM_TOKEN}'; do
-      if ! grep -qxF "$line" "$HOME/.npmrc" 2>/dev/null; then
-        run touch "$HOME/.npmrc"
-        run chmod 600 "$HOME/.npmrc"
-        if [ -z "''${DRY_RUN:-}" ]; then
-          printf '%s\n' "$line" >>"$HOME/.npmrc"
+    # ~/.npmrc holds other registries' auth, so leave it unmanaged and only make
+    # sure the lines are there. The auth keeps the literal ${TWEEDILL_NPM_TOKEN}:
+    # npm and pnpm expand it at read time, so the token never touches disk.
+    activation.tweedillNpmrc = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      for line in \
+        '@tweedill:registry=https:${tweedillRegistry}' \
+        '${tweedillRegistry}:_authToken=''${TWEEDILL_NPM_TOKEN}'; do
+        if ! grep -qxF "$line" "$HOME/.npmrc" 2>/dev/null; then
+          run touch "$HOME/.npmrc"
+          run chmod 600 "$HOME/.npmrc"
+          if [ -z "''${DRY_RUN:-}" ]; then
+            printf '%s\n' "$line" >>"$HOME/.npmrc"
+          fi
         fi
-      fi
-    done
-  '';
+      done
+    '';
+  };
+
+  programs = {
+    zsh.initContent = opWrappers;
+    bash.initExtra = opWrappers;
+  };
 }

@@ -44,34 +44,36 @@ in
 {
   imports = [ inputs.zen-browser.homeModules.beta ];
 
-  programs.firefox = {
-    enable = true;
-    # XDG location (the 26.05 default): profiles live under
-    # ~/.config/mozilla/firefox. Move ~/.mozilla/firefox there on each machine
-    # that has one -- Firefox starts blank until you do -- and leave the rest
-    # of ~/.mozilla (e.g. native-messaging-hosts) where it is.
-    configPath = "${config.xdg.configHome}/mozilla/firefox";
-    policies = sharedFirefoxPolicies;
-    profiles.default = {
-      id = 0;
-      name = "default";
-      isDefault = true;
-      settings = sharedFirefoxSettings // {
-        "browser.theme.toolbar-theme" = 0;
+  programs = {
+    firefox = {
+      enable = true;
+      # XDG location (the 26.05 default): profiles live under
+      # ~/.config/mozilla/firefox. Move ~/.mozilla/firefox there on each machine
+      # that has one -- Firefox starts blank until you do -- and leave the rest
+      # of ~/.mozilla (e.g. native-messaging-hosts) where it is.
+      configPath = "${config.xdg.configHome}/mozilla/firefox";
+      policies = sharedFirefoxPolicies;
+      profiles.default = {
+        id = 0;
+        name = "default";
+        isDefault = true;
+        settings = sharedFirefoxSettings // {
+          "browser.theme.toolbar-theme" = 0;
+        };
       };
     };
-  };
 
-  programs.zen-browser = {
-    enable = true;
-    policies = sharedFirefoxPolicies // {
-      DisableAppUpdate = true;
-    };
-    profiles.default = {
-      id = 0;
-      name = "default";
-      isDefault = true;
-      settings = sharedFirefoxSettings;
+    zen-browser = {
+      enable = true;
+      policies = sharedFirefoxPolicies // {
+        DisableAppUpdate = true;
+      };
+      profiles.default = {
+        id = 0;
+        name = "default";
+        isDefault = true;
+        settings = sharedFirefoxSettings;
+      };
     };
   };
 }

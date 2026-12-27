@@ -1,4 +1,4 @@
-set export := true
+set export
 
 default:
     just --list
@@ -11,6 +11,14 @@ default:
 [group('Chores')]
 preview-changelog:
     git cliff -r . --unreleased --bump --strip header --output -
+
+alias nix-fmt := format
+
+# Format every file in the repo, as the git hook and CI check it.
+[group('Chores')]
+[working-directory("nix")]
+format:
+    nix fmt
 
 # Install the git hooks (also done automatically by entering the dev shell).
 [group('Git')]
@@ -63,12 +71,6 @@ nix-upgrade-check:
 [working-directory("nix")]
 nix-check:
     nix flake check
-
-# Format every nix file in the repo.
-[group('Nix')]
-[working-directory("nix")]
-nix-fmt:
-    nix fmt
 
 # Raise nix's GitHub fetch rate limit, once per machine.
 [group('Nix')]

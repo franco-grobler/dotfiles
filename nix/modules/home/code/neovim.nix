@@ -8,8 +8,10 @@
 # fresh machine.
 { config, pkgs, ... }:
 {
-  home.packages = [ pkgs.neovim ];
-  home.sessionVariables.EDITOR = "nvim";
+  home = {
+    packages = [ pkgs.neovim ];
+    sessionVariables.EDITOR = "nvim";
+  };
 
   xdg.configFile."nvim".source =
     config.lib.file.mkOutOfStoreSymlink "${config.dotfiles.root}/nvim";

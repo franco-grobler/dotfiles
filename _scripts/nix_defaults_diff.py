@@ -35,7 +35,10 @@ WRITE = re.compile(
 )
 
 # Dock tiles carry per-machine bookkeeping (GUIDs, mod dates); compare paths.
-TILE_KEYS = {("com.apple.dock", "persistent-apps"), ("com.apple.dock", "persistent-others")}
+TILE_KEYS = {
+    ("com.apple.dock", "persistent-apps"),
+    ("com.apple.dock", "persistent-others"),
+}
 
 MISSING = object()
 
@@ -72,7 +75,11 @@ def live_domain(domain: str, current_host: bool) -> dict:
 def tile_paths(tiles) -> list[str]:
     paths = []
     for tile in tiles or []:
-        url = tile.get("tile-data", {}).get("file-data", {}).get("_CFURLString", "")
+        url = (
+            tile.get("tile-data", {})
+            .get("file-data", {})
+            .get("_CFURLString", "")
+        )
         path = unquote(url.removeprefix("file://")).rstrip("/")
         # Safari is served from a cryptex; /Applications/Safari.app is the
         # same app, so don't report the two spellings as a change.
@@ -92,7 +99,11 @@ def show(value) -> str:
         return str(int(value))
     if isinstance(value, (list, dict)):
         text = repr(value)
-        return text if len(text) <= 60 else f"<{type(value).__name__} of {len(value)}>"
+        return (
+            text
+            if len(text) <= 60
+            else f"<{type(value).__name__} of {len(value)}>"
+        )
     return repr(value) if isinstance(value, str) else str(value)
 
 
@@ -132,7 +143,9 @@ def main() -> int:
         # that reads the setting.
         if old is not MISSING and old == new:
             continue
-        changes.setdefault(label, []).append(f"{key}: {show(old)} → {show(new)}")
+        changes.setdefault(label, []).append(
+            f"{key}: {show(old)} → {show(new)}"
+        )
 
     if not changes:
         print("No macOS settings change.")
@@ -144,7 +157,9 @@ def main() -> int:
             for line in changes[domain]:
                 print(f"    {line}")
     if other_users:
-        print(f"(not checked: settings for {', '.join(sorted(other_users))}; run as that user)")
+        print(
+            f"(not checked: settings for {', '.join(sorted(other_users))}; run as that user)"
+        )
     return 0
 
 

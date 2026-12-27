@@ -25,7 +25,9 @@ let
     k = "u";
     l = "r";
   };
-  focusBinds = lib.mapAttrsToList (key: dir: "SUPER, ${key}, movefocus, ${dir}") directions;
+  focusBinds = lib.mapAttrsToList (
+    key: dir: "SUPER, ${key}, movefocus, ${dir}"
+  ) directions;
   moveBinds = lib.mapAttrsToList (
     key: dir: "SUPER SHIFT, ${key}, movewindow, ${dir}"
   ) directions;
@@ -240,87 +242,86 @@ in
         "blur true, match:namespace waybar"
       ];
 
-      bind =
-        [
-          # Default apps (Omarchy-style).
-          "SUPER, Return, exec, $terminal"
-          "SUPER, F, exec, $fileManager"
-          "SUPER, B, exec, $browser"
-          "SUPER, N, exec, $terminal -e nvim"
-          "SUPER, T, exec, $terminal -e btop"
-          "SUPER, D, exec, $terminal -e lazydocker"
-          "SUPER, slash, exec, $passwordManager"
-          "SUPER, Y, exec, $webapp=https://youtube.com/"
+      bind = [
+        # Default apps (Omarchy-style).
+        "SUPER, Return, exec, $terminal"
+        "SUPER, F, exec, $fileManager"
+        "SUPER, B, exec, $browser"
+        "SUPER, N, exec, $terminal -e nvim"
+        "SUPER, T, exec, $terminal -e btop"
+        "SUPER, D, exec, $terminal -e lazydocker"
+        "SUPER, slash, exec, $passwordManager"
+        "SUPER, Y, exec, $webapp=https://youtube.com/"
 
-          # Launcher + Omarchy menu (Walker replaces wofi/rofi).
-          "SUPER, Space, exec, $menu"
-          "SUPER ALT, Space, exec, $omarchyMenu"
-          "SUPER SHIFT, Space, exec, pkill -SIGUSR1 waybar"
-          # Super+? -- Super+K would collide with the hjkl focus bind below.
-          "SUPER SHIFT, slash, exec, omarchy-show-keybindings"
-          "CTRL SUPER, V, exec, ghostty --class clipse -e clipse"
+        # Launcher + Omarchy menu (Walker replaces wofi/rofi).
+        "SUPER, Space, exec, $menu"
+        "SUPER ALT, Space, exec, $omarchyMenu"
+        "SUPER SHIFT, Space, exec, pkill -SIGUSR1 waybar"
+        # Super+? -- Super+K would collide with the hjkl focus bind below.
+        "SUPER SHIFT, slash, exec, omarchy-show-keybindings"
+        "CTRL SUPER, V, exec, ghostty --class clipse -e clipse"
 
-          # Window management.
-          "SUPER, W, killactive,"
-          "SUPER, Backspace, killactive,"
-          "SUPER, V, togglefloating,"
-          # Not Super+J: that is movefocus down (hjkl, appended below).
-          "SUPER, E, layoutmsg, togglesplit"
-          "SUPER, P, pseudo,"
-          # Not Super+Shift+Plus: same physical key as Super+Shift+equal below.
-          "SUPER SHIFT, F, fullscreen,"
+        # Window management.
+        "SUPER, W, killactive,"
+        "SUPER, Backspace, killactive,"
+        "SUPER, V, togglefloating,"
+        # Not Super+J: that is movefocus down (hjkl, appended below).
+        "SUPER, E, layoutmsg, togglesplit"
+        "SUPER, P, pseudo,"
+        # Not Super+Shift+Plus: same physical key as Super+Shift+equal below.
+        "SUPER SHIFT, F, fullscreen,"
 
-          # Move focus with arrows (Omarchy) -- hjkl appended below.
-          "SUPER, left, movefocus, l"
-          "SUPER, right, movefocus, r"
-          "SUPER, up, movefocus, u"
-          "SUPER, down, movefocus, d"
+        # Move focus with arrows (Omarchy) -- hjkl appended below.
+        "SUPER, left, movefocus, l"
+        "SUPER, right, movefocus, r"
+        "SUPER, up, movefocus, u"
+        "SUPER, down, movefocus, d"
 
-          # Swap windows with SHIFT + arrows (Omarchy).
-          "SUPER SHIFT, left, swapwindow, l"
-          "SUPER SHIFT, right, swapwindow, r"
-          "SUPER SHIFT, up, swapwindow, u"
-          "SUPER SHIFT, down, swapwindow, d"
+        # Swap windows with SHIFT + arrows (Omarchy).
+        "SUPER SHIFT, left, swapwindow, l"
+        "SUPER SHIFT, right, swapwindow, r"
+        "SUPER SHIFT, up, swapwindow, u"
+        "SUPER SHIFT, down, swapwindow, d"
 
-          # Workspace navigation beyond 1-9.
-          "SUPER, comma, workspace, -1"
-          "SUPER, period, workspace, +1"
+        # Workspace navigation beyond 1-9.
+        "SUPER, comma, workspace, -1"
+        "SUPER, period, workspace, +1"
 
-          # Resize the active window.
-          "SUPER, minus, resizeactive, -100 0"
-          "SUPER, equal, resizeactive, 100 0"
-          "SUPER SHIFT, minus, resizeactive, 0 -100"
-          "SUPER SHIFT, equal, resizeactive, 0 100"
+        # Resize the active window.
+        "SUPER, minus, resizeactive, -100 0"
+        "SUPER, equal, resizeactive, 100 0"
+        "SUPER SHIFT, minus, resizeactive, 0 -100"
+        "SUPER SHIFT, equal, resizeactive, 0 100"
 
-          # Scroll through workspaces.
-          "SUPER, mouse_down, workspace, e+1"
-          "SUPER, mouse_up, workspace, e-1"
+        # Scroll through workspaces.
+        "SUPER, mouse_down, workspace, e+1"
+        "SUPER, mouse_up, workspace, e-1"
 
-          # Floating special workspace (scratchpad).
-          "SUPER, S, togglespecialworkspace, magic"
-          "SUPER SHIFT, S, movetoworkspace, special:magic"
+        # Floating special workspace (scratchpad).
+        "SUPER, S, togglespecialworkspace, magic"
+        "SUPER SHIFT, S, movetoworkspace, special:magic"
 
-          # Session: lock, exit, reboot, power off.
-          "SUPER, Escape, exec, hyprlock"
-          "SUPER SHIFT, Escape, exit,"
-          "SUPER CTRL, Escape, exec, reboot"
-          "SUPER SHIFT CTRL, Escape, exec, systemctl poweroff"
+        # Session: lock, exit, reboot, power off.
+        "SUPER, Escape, exec, hyprlock"
+        "SUPER SHIFT, Escape, exit,"
+        "SUPER CTRL, Escape, exec, reboot"
+        "SUPER SHIFT CTRL, Escape, exec, systemctl poweroff"
 
-          # Screenshots (hyprshot) + quick region copy.
-          ", Print, exec, hyprshot -m region"
-          "SHIFT, Print, exec, hyprshot -m window"
-          "CTRL, Print, exec, hyprshot -m output"
+        # Screenshots (hyprshot) + quick region copy.
+        ", Print, exec, hyprshot -m region"
+        "SHIFT, Print, exec, hyprshot -m window"
+        "CTRL, Print, exec, hyprshot -m output"
 
-          # Colour picker.
-          "SUPER, Print, exec, hyprpicker -a"
-        ]
-        ++ focusBinds
-        ++ moveBinds
-        ++ workspaceBinds
-        ++ [
-          "SUPER, 0, workspace, 10"
-          "SUPER SHIFT, 0, movetoworkspace, 10"
-        ];
+        # Colour picker.
+        "SUPER, Print, exec, hyprpicker -a"
+      ]
+      ++ focusBinds
+      ++ moveBinds
+      ++ workspaceBinds
+      ++ [
+        "SUPER, 0, workspace, 10"
+        "SUPER SHIFT, 0, movetoworkspace, 10"
+      ];
 
       bindm = [
         "$mod, mouse:272, movewindow"

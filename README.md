@@ -30,7 +30,7 @@ On a machine that has never had nix-darwin or nixos-rebuild, use
 | `nix/modules/flake/`                        | the plumbing that discovers the tree                           |
 | `nvim/`                                     | neovim config, symlinked live into `~/.config` by home-manager |
 | `_scripts/`, `justfile`                     | host resolution and the task runner                            |
-| `.editorconfig`, `stylua.toml`              | formatter settings, shared by `nix fmt` and the editor         |
+| `.editorconfig`, `stylua.toml`, `ruff.toml` | formatter settings, shared by `nix fmt` and the editor         |
 | `Credentials.md`                            | where secrets live (1Password; nothing secret is committed)    |
 
 A program that ships config files is a folder holding both — e.g.
@@ -42,6 +42,6 @@ A program that ships config files is a folder holding both — e.g.
 lints, and is what CI runs on both linux and macOS.
 
 `nix fmt` formats the whole repo, not just the nix tree: nix, shell, lua, toml,
-yaml, json and markdown. Every formatter is pinned in
+yaml, json, css, python, justfiles and markdown. Every formatter is pinned in
 [`nix/modules/flake/formatter.nix`](nix/modules/flake/formatter.nix), and the
 pre-commit hook runs the same one, so CI cannot disagree with a laptop.

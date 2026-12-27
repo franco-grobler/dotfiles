@@ -2,7 +2,7 @@
 # ssh agent (see git.nix) and there is no gpg key to hold.
 { pkgs, ... }:
 let
-  inherit (pkgs.stdenv) isLinux;
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
 in
 {
   programs.gpg.enable = isLinux;

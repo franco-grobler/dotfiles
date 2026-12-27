@@ -11,7 +11,7 @@
 
     FZF_DEFAULT_COMMAND = "fd --type f --hidden --follow";
   }
-  // lib.optionalAttrs pkgs.stdenv.isDarwin {
+  // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
     # Not a real display. The NixOS test driver appends `-nographic` to qemu
     # whenever neither DISPLAY nor WAYLAND_DISPLAY is set, which on macOS is
     # always -- so `runNixOSTest`'s interactive driver never opens a window.

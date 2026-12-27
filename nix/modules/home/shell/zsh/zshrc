@@ -27,7 +27,7 @@ if [[ "$(uname)" == 'Darwin' ]]; then
     _mole_cache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/mole-completion.zsh"
     if [[ ! -s $_mole_cache || $_mole_bin -nt $_mole_cache ]]; then
       mkdir -p "${_mole_cache:h}"
-      mole completion zsh >| "$_mole_cache" 2>/dev/null
+      mole completion zsh >|"$_mole_cache" 2>/dev/null
     fi
     source "$_mole_cache"
   fi

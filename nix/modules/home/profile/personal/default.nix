@@ -1,7 +1,7 @@
 # Franco's own identity, machines and apps — across every class that needs it.
 # Imported by the personal mac and the linux box; never by the work mac.
 let
-  identity = builtins.fromTOML (builtins.readFile ./identity.toml);
+  identity = fromTOML (builtins.readFile ./identity.toml);
   inherit (identity) signingKey;
 
   # The homelab's admin key; every box below (and the router) trusts it.
@@ -93,6 +93,7 @@ let
     ++ (m.otherNames or [ ]);
 in
 {
+  config,
   features,
   lib,
   pkgs,
@@ -194,8 +195,12 @@ in
     # The desktop has its own key rather than the admin one.
     // lib.genAttrs (labNames "nixos" lab.nixos) (_: nixosKey);
 
-    # The picker; the schema is in terminal/sesh.
-    sesh.settings = lib.importTOML ./sesh.toml;
+    # The picker: sesh.toml next to this file, plus a session for every repo +
+    # worktree under the roots. The schema is in terminal/sesh.
+    sesh = {
+      settings = lib.importTOML ./sesh.toml;
+      worktreeRoots = [ "${config.home.homeDirectory}/Code/Personal" ];
+    };
 
     # tmux session layouts for the projects that only exist on the personal
     # machines. Captured from the live sessions these replaced; see

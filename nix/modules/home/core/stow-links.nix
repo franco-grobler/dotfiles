@@ -23,14 +23,16 @@ let
   pattern = lib.escapeShellArg "../*${baseNameOf config.dotfiles.root}/*";
 in
 {
-  home.activation.removeBrokenStowLinks = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
-    if [ -d ${configHome} ]; then
-      while IFS= read -r -d "" link; do
-        if [ ! -e "$link" ]; then
-          echo "Removing broken stow link $link -> $(readlink "$link")"
-          run rm -- "$link"
+  home.activation.removeBrokenStowLinks =
+    lib.hm.dag.entryBefore [ "checkLinkTargets" ]
+      ''
+        if [ -d ${configHome} ]; then
+          while IFS= read -r -d "" link; do
+            if [ ! -e "$link" ]; then
+              echo "Removing broken stow link $link -> $(readlink "$link")"
+              run rm -- "$link"
+            fi
+          done < <(${find} ${configHome} -maxdepth 4 -type l -lname ${pattern} -print0 2>/dev/null)
         fi
-      done < <(${find} ${configHome} -maxdepth 4 -type l -lname ${pattern} -print0 2>/dev/null)
-    fi
-  '';
+      '';
 }

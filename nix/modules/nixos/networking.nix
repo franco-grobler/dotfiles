@@ -5,11 +5,13 @@
 # and all, without the private key ever touching the store.
 { config, lib, ... }:
 {
-  networking.networkmanager.enable = true;
+  networking = {
+    networkmanager.enable = true;
 
-  # A full-tunnel WireGuard connection routes replies back through wg0, which
-  # the strict reverse-path filter drops as spoofed.
-  networking.firewall.checkReversePath = "loose";
+    # A full-tunnel WireGuard connection routes replies back through wg0, which
+    # the strict reverse-path filter drops as spoofed.
+    firewall.checkReversePath = "loose";
+  };
 
   users.users = lib.genAttrs (lib.attrNames config.dotfiles.users) (_: {
     extraGroups = [ "networkmanager" ];

@@ -20,15 +20,17 @@
 
   config.home.file = lib.mapAttrs' (
     name: host:
-    lib.nameValuePair ".docker/contexts/meta/${builtins.hashString "sha256" name}/meta.json" {
-      text = builtins.toJSON {
-        Name = name;
-        Metadata.Description = "";
-        Endpoints.docker = {
-          Host = host;
-          SkipTLSVerify = false;
+    lib.nameValuePair
+      ".docker/contexts/meta/${builtins.hashString "sha256" name}/meta.json"
+      {
+        text = builtins.toJSON {
+          Name = name;
+          Metadata.Description = "";
+          Endpoints.docker = {
+            Host = host;
+            SkipTLSVerify = false;
+          };
         };
-      };
-    }
+      }
   ) config.dotfiles.docker.contexts;
 }

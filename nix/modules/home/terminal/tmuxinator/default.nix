@@ -69,7 +69,8 @@ let
 
   # A quoted "~" is a literal tilde to the shell, so rewrite a leading ~/ to
   # $HOME/ -- that survives quoting, which the paths with spaces in them need.
-  shellPath = p: q (if lib.hasPrefix "~/" p then "$HOME/" + lib.removePrefix "~/" p else p);
+  shellPath =
+    p: q (if lib.hasPrefix "~/" p then "$HOME/" + lib.removePrefix "~/" p else p);
 
   # Pane paths are resolved by tmuxinator against the window's own root, so
   # this does not need to know it.
@@ -175,24 +176,10 @@ in
       tmuxLayout
     ];
 
-    # The editor, plus a side-by-side split for whatever runs next to it. What
-    # sesh's discovered worktree sessions open with.
-    dotfiles.layouts.worktree = [
-      { name = "editor"; }
-      {
-        name = "dev";
-        layout = "even-horizontal";
-        panes = [
-          "."
-          "."
-        ];
-      }
-    ];
-
-    # Projects every machine has a checkout of.
-    dotfiles.sessions."Dotfiles" = {
-      root = "~/dotfiles";
-      windows = [
+    dotfiles = {
+      # The editor, plus a side-by-side split for whatever runs next to it. What
+      # sesh's discovered worktree sessions open with.
+      layouts.worktree = [
         { name = "editor"; }
         {
           name = "dev";
@@ -202,8 +189,24 @@ in
             "."
           ];
         }
-        { name = "shell"; }
       ];
+
+      # Projects every machine has a checkout of.
+      sessions."Dotfiles" = {
+        root = "~/dotfiles";
+        windows = [
+          { name = "editor"; }
+          {
+            name = "dev";
+            layout = "even-horizontal";
+            panes = [
+              "."
+              "."
+            ];
+          }
+          { name = "shell"; }
+        ];
+      };
     };
 
     xdg.configFile = lib.mapAttrs' (

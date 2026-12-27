@@ -174,7 +174,7 @@ lang = "en-ZA"
 nix = "nixfmt"
 lua = "stylua"
 python = "ruff"
-toml = "taplo"
+toml = "oxfmt-toml"
 tex = "tex-fmt"
 
 # shfmt reads the shebang, so one entry is right for all three dialects.
@@ -220,9 +220,10 @@ graphql = "oxfmt-graphql"
 # and let it find one -- panache runs each tool in panache's own working
 # directory, which is the repo root for both `nix fmt` and nvim, so anything
 # at the root is discovered. shfmt reads .editorconfig, stylua reads
-# stylua.toml, and ruff/rustfmt/taplo/oxfmt would pick up a config of their
-# own if one were ever added. nixfmt is the exception: it has no config file
-# format at all, so --width=80 has to be repeated here.
+# stylua.toml, ruff reads ruff.toml, oxfmt reads .editorconfig, and rustfmt
+# would pick up a config of its own if one were ever added. nixfmt is the
+# exception: it has no config file format at all, so --width=80 has to be
+# repeated here.
 #
 # A definition shadows the preset it shares a name with -- `nix = "nixfmt"`
 # above resolves to [formatters.nixfmt] here, not to the built-in. The
@@ -262,16 +263,10 @@ cmd = "stylua"
 args = ["-"]
 stdin = true
 
-# taplo, ruff and rustfmt have no options set anywhere in this tree, so their
-# defaults ARE the setting -- these definitions exist only to pin the stdin
-# invocation and to keep every tool in one place. ruff and rustfmt reach .py
-# and .rs buffers through their language servers rather than conform, at the
-# same defaults.
-[formatters.taplo]
-cmd = "taplo"
-args = ["format", "-"]
-stdin = true
-
+# ruff's only option is the width in ruff.toml, and rustfmt has none set, so
+# these definitions exist only to pin the stdin invocation and to keep every
+# tool in one place. ruff and rustfmt reach .py and .rs buffers through their
+# language servers rather than conform, with the same settings.
 [formatters.ruff]
 cmd = "ruff"
 args = ["format", "-"]
@@ -303,6 +298,11 @@ stdin = true
 [formatters.oxfmt-json]
 cmd = "oxfmt"
 args = ["--stdin-filepath", "block.json"]
+stdin = true
+
+[formatters.oxfmt-toml]
+cmd = "oxfmt"
+args = ["--stdin-filepath", "block.toml"]
 stdin = true
 
 [formatters.oxfmt-yaml]

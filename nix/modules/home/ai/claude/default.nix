@@ -10,11 +10,12 @@
   ...
 }:
 {
-  # macOS gets Claude Code from Homebrew (claude-code cask); install
-  # the nix build everywhere else.
-  home.packages = lib.optionals pkgs.stdenv.isLinux [ pkgs.claude-code ];
-
-  home.sessionVariables.CLAUDE_CONFIG_DIR = "${config.xdg.configHome}/claude";
+  home = {
+    # macOS gets Claude Code from Homebrew (claude-code cask); install
+    # the nix build everywhere else.
+    packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.claude-code ];
+    sessionVariables.CLAUDE_CONFIG_DIR = "${config.xdg.configHome}/claude";
+  };
 
   xdg.configFile."claude/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${config.dotfiles.root}/nix/modules/home/ai/claude/settings.json";

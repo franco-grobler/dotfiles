@@ -2,7 +2,7 @@
 --
 -- oxfmt is prettier-compatible and, as of 0.35, covers prettier's whole
 -- surface: js/jsx/ts/tsx, json/jsonc, css/scss/less, html, md/mdx, yaml,
--- graphql and handlebars. It reads .prettierignore, and
+-- toml, graphql and handlebars. It reads .prettierignore, and
 -- `oxfmt --migrate=prettier` converts an existing .prettierrc.
 --
 -- The oxc extra (see typescript.lua) only registers oxfmt for the JS-side
@@ -28,6 +28,7 @@ return {
         less = { "oxfmt" },
         html = { "oxfmt" },
         yaml = { "oxfmt" },
+        toml = { "oxfmt" },
         graphql = { "oxfmt" },
         handlebars = { "oxfmt" },
       },

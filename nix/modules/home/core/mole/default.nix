@@ -15,7 +15,7 @@
   pkgs,
   ...
 }:
-lib.mkIf pkgs.stdenv.isDarwin {
+lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
   # `mo purge --paths` edits this file in place, so it is linked out of the
   # store like colima.yaml: writable, and any change shows up in `git diff`.
   xdg.configFile."mole/purge_paths".source =

@@ -27,5 +27,5 @@
       yazi
       yq
     ]
-    ++ lib.optionals pkgs.stdenv.isLinux [ xclip ];
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ xclip ];
 }

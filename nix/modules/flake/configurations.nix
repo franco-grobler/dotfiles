@@ -33,6 +33,8 @@ let
     ) (lib.filterAttrs (n: _: lib.hasPrefix "hosts/" n) aggregates);
 in
 {
-  flake.darwinConfigurations = build "darwin" inputs.nix-darwin.lib.darwinSystem;
-  flake.nixosConfigurations = build "nixos" inputs.nixpkgs.lib.nixosSystem;
+  flake = {
+    darwinConfigurations = build "darwin" inputs.nix-darwin.lib.darwinSystem;
+    nixosConfigurations = build "nixos" inputs.nixpkgs.lib.nixosSystem;
+  };
 }

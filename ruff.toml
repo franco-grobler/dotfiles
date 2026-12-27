@@ -1,0 +1,2 @@
+# The width the rest of the repo uses; ruff does not read .editorconfig.
+line-length = 80

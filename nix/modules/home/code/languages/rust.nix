@@ -8,23 +8,25 @@
     # rust-analyzer included -- so the module only writes the config.
     package = null;
 
-    # With a target/ per project, every project compiles and stores its own
-    # copy of each dependency, and those copies add up to many GB. With a
-    # single target-dir, a crate built once at the same version, features and
-    # profile is reused by every project. The tradeoffs: binaries end up in
-    # ~/.cache/cargo/target/<profile>/ instead of ./target/<profile>/, two
-    # cargo builds running at once wait on each other's lock, and `cargo
-    # clean` empties the cache for every project. A project can opt out with
-    # its own .cargo/config.toml, which takes precedence over this file.
-    settings.build.target-dir = "${config.xdg.cacheHome}/cargo/target";
+    settings = {
+      # With a target/ per project, every project compiles and stores its own
+      # copy of each dependency, and those copies add up to many GB. With a
+      # single target-dir, a crate built once at the same version, features and
+      # profile is reused by every project. The tradeoffs: binaries end up in
+      # ~/.cache/cargo/target/<profile>/ instead of ./target/<profile>/, two
+      # cargo builds running at once wait on each other's lock, and `cargo
+      # clean` empties the cache for every project. A project can opt out with
+      # its own .cargo/config.toml, which takes precedence over this file.
+      build.target-dir = "${config.xdg.cacheHome}/cargo/target";
 
-    # Debug info is the largest part of a debug build. Line tables are enough
-    # for file:line in backtraces and panics; stepping through with a
-    # debugger and inspecting variables needs full debug info. Profile
-    # settings in a config file beat Cargo.toml, so ask for it with
-    # CARGO_PROFILE_DEV_DEBUG=true, or with `[profile.dev] debug = true` in
-    # the project's .cargo/config.toml.
-    settings.profile.dev.debug = "line-tables-only";
+      # Debug info is the largest part of a debug build. Line tables are enough
+      # for file:line in backtraces and panics; stepping through with a
+      # debugger and inspecting variables needs full debug info. Profile
+      # settings in a config file beat Cargo.toml, so ask for it with
+      # CARGO_PROFILE_DEV_DEBUG=true, or with `[profile.dev] debug = true` in
+      # the project's .cargo/config.toml.
+      profile.dev.debug = "line-tables-only";
+    };
   };
 
   home.packages = with pkgs; [

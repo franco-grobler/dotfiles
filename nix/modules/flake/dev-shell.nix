@@ -29,10 +29,12 @@
           prek
 
           # The same lints the hooks and CI run, for running by hand --
-          # `statix fix` and `deadnix --edit` rewrite what they find.
+          # `statix fix`, `deadnix --edit` and `nixf-diagnose --auto-fix`
+          # rewrite what they find.
           nixfmt
           statix
           deadnix
+          nixf-diagnose
 
           # The secret scan: the gitleaks hook on what is staged, and
           # .forgejo/workflows/secrets.yaml on the whole history. The repo is

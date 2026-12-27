@@ -43,6 +43,14 @@ repos:
         language: system
         files: \.nix$
 
+      # The diagnostics nixd shows in the editor. nixd is only a language
+      # server; this is the CLI for nixf, the analysis library behind it.
+      - id: nixf-diagnose
+        name: nixf-diagnose (nixd's diagnostics)
+        entry: nixf-diagnose
+        language: system
+        files: \.nix$
+
       # The repo is public: a secret has to be stopped here, before it is in a
       # commit, because once pushed it is out no matter what is rewritten
       # later. CI (.forgejo/workflows/secrets.yaml) scans the whole history

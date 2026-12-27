@@ -37,7 +37,11 @@ let
   scanning = cfg.worktreeRoots != [ ];
 
   # Typed into the session's first pane by sesh once the session exists.
-  startup = if cfg.worktreeLayout == null then "clear" else "tmux-layout ${cfg.worktreeLayout}";
+  startup =
+    if cfg.worktreeLayout == null then
+      "clear"
+    else
+      "tmux-layout ${cfg.worktreeLayout}";
 in
 {
   options.dotfiles.sesh = {
@@ -70,7 +74,18 @@ in
   };
 
   config = {
-    home.packages = [ pkgs.sesh ] ++ lib.optional scanning scanWorktrees;
+    home = {
+      packages = [ pkgs.sesh ] ++ lib.optional scanning scanWorktrees;
+
+      # sesh refuses to start when an imported file is missing, so make sure the
+      # first switch leaves one behind before the picker is ever opened.
+      activation.seshWorktrees = lib.mkIf scanning (
+        lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+          run mkdir -p ${lib.escapeShellArg (dirOf worktreesFile)}
+          run ${scan}
+        ''
+      );
+    };
 
     dotfiles.sesh.settings = lib.mkIf scanning { import = [ worktreesFile ]; };
 
@@ -78,19 +93,11 @@ in
     # ones rendered by that module show up in the picker with no duplication.
     xdg.configFile."sesh/sesh.toml".source = toml.generate "sesh.toml" cfg.settings;
 
-    # sesh refuses to start when an imported file is missing, so make sure the
-    # first switch leaves one behind before the picker is ever opened.
-    home.activation.seshWorktrees = lib.mkIf scanning (
-      lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run mkdir -p ${lib.escapeShellArg (dirOf worktreesFile)}
-        run ${scan}
-      ''
-    );
-
     programs.tmux.extraConfig = ''
       # o -- session picker. -T lists tmuxinator projects; connect -T starts the
-      # chosen one through tmuxinator if no such session exists yet.
-      bind-key -N "Pick a session" o run-shell -b "${sesh} connect -T \"$(${lib.optionalString scanning "${scan};"} ${sesh} list -T -t -c -z -i -H | ${pkgs.fzf}/bin/fzf-tmux -p 80%,70% --no-sort --ansi --prompt='session> ')\""
+      # chosen one through tmuxinator if no such session exists yet. -d, because
+      # a worktree with a live session is otherwise listed once more by the scan.
+      bind-key -N "Pick a session" o run-shell -b "${sesh} connect -T \"$(${lib.optionalString scanning "${scan};"} ${sesh} list -T -t -c -z -i -H -d | ${pkgs.fzf}/bin/fzf-tmux -p 80%,70% --no-sort --ansi --prompt='session> ')\""
 
       # C-o -- jump back to the previous session. (Plain L is next-window in
       # tmux's keybindings.conf, and o/C-o only shadow tmux's default select-pane.)

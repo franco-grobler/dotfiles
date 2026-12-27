@@ -18,23 +18,28 @@
 
   security.polkit.enable = true;
 
-  # Skylake GT2 (HD 520). enable = true alone gets mesa/iris, so Hyprland
-  # composites on the GPU, but it ships no VA-API driver -- browsers then decode
-  # every video frame in software, which this 2-core CPU cannot keep up with.
-  # iHD is the Gen9+ driver; the vdpau pair is for the handful of players that
-  # only speak VDPAU.
-  hardware.graphics = {
-    enable = true;
-    extraPackages = with pkgs; [
-      intel-media-driver
-      libva-vdpau-driver
-      libvdpau-va-gl
-    ];
+  hardware = {
+    # Skylake GT2 (HD 520). enable = true alone gets mesa/iris, so Hyprland
+    # composites on the GPU, but it ships no VA-API driver -- browsers then decode
+    # every video frame in software, which this 2-core CPU cannot keep up with.
+    # iHD is the Gen9+ driver; the vdpau pair is for the handful of players that
+    # only speak VDPAU.
+    graphics = {
+      enable = true;
+      extraPackages = with pkgs; [
+        intel-media-driver
+        libva-vdpau-driver
+        libvdpau-va-gl
+      ];
+    };
+
+    bluetooth.enable = true;
   };
 
-  hardware.bluetooth.enable = true;
-  services.blueman.enable = true;
-  services.power-profiles-daemon.enable = true;
+  services = {
+    blueman.enable = true;
+    power-profiles-daemon.enable = true;
+  };
 
   # power-profiles-daemon boots into balanced and has no option for a default,
   # so pin performance once it is up. The Waybar module can still switch
@@ -59,18 +64,20 @@
     noto-fonts-color-emoji
   ];
 
-  environment.sessionVariables = {
-    # Tell Electron/Chromium apps to use Wayland rather than XWayland.
-    NIXOS_OZONE_WL = "1";
-    # Skip libva's driver probe and go straight to iHD.
-    LIBVA_DRIVER_NAME = "iHD";
-  };
+  environment = {
+    sessionVariables = {
+      # Tell Electron/Chromium apps to use Wayland rather than XWayland.
+      NIXOS_OZONE_WL = "1";
+      # Skip libva's driver probe and go straight to iHD.
+      LIBVA_DRIVER_NAME = "iHD";
+    };
 
-  environment.systemPackages = with pkgs; [
-    hyprpolkitagent
-    # For checking that the above actually took: `vainfo` lists the hardware
-    # decode profiles, `glxinfo -B` the GL renderer.
-    libva-utils
-    mesa-demos
-  ];
+    systemPackages = with pkgs; [
+      hyprpolkitagent
+      # For checking that the above actually took: `vainfo` lists the hardware
+      # decode profiles, `glxinfo -B` the GL renderer.
+      libva-utils
+      mesa-demos
+    ];
+  };
 }

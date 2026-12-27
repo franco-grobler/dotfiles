@@ -39,13 +39,12 @@ profile_zsh:
 # cmatrix with colours
 [group("LOLs")]
 cmatrix:
-  cmatrix | lolcat
+    cmatrix | lolcat
 
 # cowsay with colours
 [group("LOLs")]
 cowsay ARGS:
-  cowsay {{ ARGS }} | lolcat
-
+    cowsay {{ ARGS }} | lolcat
 
 # Delete Rust build artifacts not used in the last N days
 [group("Dev")]

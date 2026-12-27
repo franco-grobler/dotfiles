@@ -14,20 +14,24 @@
 {
   imports = [ inputs.direnv-instant.homeModules.direnv-instant ];
 
-  programs.direnv = {
-    enable = true;
-    nix-direnv.enable = true;
-  };
-
-  programs.direnv-instant = {
-    enable = true;
-    # Upstream's checks drive real tmux servers against wall-clock deadlines,
-    # which a busy machine misses mid-rebuild ("start blocked").
-    package = (pkgs.callPackage "${inputs.direnv-instant}/default.nix" { }).overrideAttrs {
-      doCheck = false;
+  programs = {
+    direnv = {
+      enable = true;
+      nix-direnv.enable = true;
     };
-    enableBashIntegration = true;
-    enableNushellIntegration = true;
-    enableZshIntegration = true;
+
+    direnv-instant = {
+      enable = true;
+      # Upstream's checks drive real tmux servers against wall-clock deadlines,
+      # which a busy machine misses mid-rebuild ("start blocked").
+      package =
+        (pkgs.callPackage "${inputs.direnv-instant}/default.nix" { }).overrideAttrs
+          {
+            doCheck = false;
+          };
+      enableBashIntegration = true;
+      enableNushellIntegration = true;
+      enableZshIntegration = true;
+    };
   };
 }

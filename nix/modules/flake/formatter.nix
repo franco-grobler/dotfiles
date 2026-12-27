@@ -9,10 +9,10 @@
 # directory, so `nix fmt` run in nix/ still covers the whole dotfiles repo --
 # the shell scripts, the neovim lua and the workflow included.
 #
-# What is deliberately *not* formatted: the program config files under
-# modules/home/**. Those are vendored upstream defaults kept with their
-# original comments, so reformatting them would churn the diff and lose the
-# upstream shape that makes them easy to re-sync.
+# Everything tracked is covered, the program configs under modules/home/**
+# included, except files a tool regenerates (global.excludes) and types nothing
+# formats: tmux, ghostty, btop, htop, octave and Xresources configs.
+{ lib, ... }:
 {
   perSystem =
     { pkgs, inputs', ... }:
@@ -31,7 +31,6 @@
             nixfmt
             shfmt
             stylua
-            taplo
 
             # Below this line: the external formatters panache hands
             # fenced code blocks to (oxfmt above does both). The list has
@@ -39,7 +38,7 @@
             # modules/home/code/languages/markdown/config.toml: a tool
             # missing here is not an error, it is a code block that quietly
             # stays unformatted in `nix fmt` while the editor formats it.
-            # nixfmt, shfmt, stylua and taplo above are shared with both
+            # nixfmt, shfmt and stylua above are shared with both
             # jobs.
             ruff
             gofumpt
@@ -53,16 +52,12 @@
         settings = {
           on-unmatched = "info";
 
-          # Generated or vendored: owned by a tool, not by hand.
+          # Generated: owned by a tool, not by hand.
           global.excludes = [
             "CHANGELOG.md" # git-cliff
             "nvim/lazy-lock.json" # lazy.nvim
             "nvim/lazyvim.json" # LazyVim
             "nvim/spell/*"
-            # Both spellings: `nix fmt` runs from the repo root, the
-            # lints check runs from the flake root (nix/).
-            "nix/modules/home/**" # vendored program configs -- see above
-            "modules/home/**"
             "*.lock"
             ".git/**"
           ];
@@ -85,7 +80,42 @@
               includes = [
                 "*.sh"
                 "*.bash"
+                ".envrc"
               ];
+            };
+
+            shfmt-zsh = {
+              command = "shfmt";
+              options = [
+                "--write"
+                "--language-dialect=zsh"
+                "--indent=2"
+                "--case-indent"
+              ];
+              includes = [ "*zshrc" ];
+            };
+
+            ruff = {
+              command = "ruff";
+              options = [ "format" ];
+              includes = [ "*.py" ];
+            };
+
+            # just formats one file per call. The leading * is for the path: a
+            # bare name only matches at the repo root.
+            just = {
+              command = lib.getExe (
+                pkgs.writeShellApplication {
+                  name = "just-fmt";
+                  runtimeInputs = [ pkgs.just ];
+                  text = ''
+                    for file; do
+                      just --unstable --fmt --justfile "$file"
+                    done
+                  '';
+                }
+              );
+              includes = [ "*justfile" ];
             };
 
             stylua = {
@@ -115,6 +145,9 @@
                 "*.yaml"
                 "*.yml"
                 "*.json"
+                "*.jsonc"
+                "*.css"
+                "*.toml"
               ];
             };
 
@@ -129,15 +162,6 @@
                 "format"
               ];
               includes = [ "*.md" ];
-            };
-
-            taplo = {
-              command = "taplo";
-              options = [
-                "format"
-                "--"
-              ];
-              includes = [ "*.toml" ];
             };
           };
         };

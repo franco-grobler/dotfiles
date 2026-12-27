@@ -11,5 +11,5 @@
     # homebrew (darwin/homebrew.nix): the nixpkgs build keeps runtime
     # references to GHC and its library set, a ~5GB closure for one binary,
     # and justStaticExecutables fails its disallowedReferences check there.
-    ++ lib.optional (!stdenv.isDarwin) hadolint;
+    ++ lib.optional (!stdenv.hostPlatform.isDarwin) hadolint;
 }

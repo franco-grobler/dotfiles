@@ -26,8 +26,10 @@ let
           };
           modules = settings.modules ++ [
             {
-              home.username = user;
-              home.homeDirectory = host.config.users.users.${user}.home;
+              home = {
+                username = user;
+                homeDirectory = host.config.users.users.${user}.home;
+              };
             }
           ];
         }

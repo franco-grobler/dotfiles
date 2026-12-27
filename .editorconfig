@@ -16,6 +16,9 @@ charset = utf-8
 end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
+# Read by oxfmt, whose own default is 100. The same width as stylua.toml,
+# ruff.toml and the nixfmt flag in modules/flake/formatter.nix.
+max_line_length = 80
 
 # The shfmt settings from modules/flake/formatter.nix, spelled the way
 # EditorConfig spells them: --indent=2, --case-indent, --simplify.

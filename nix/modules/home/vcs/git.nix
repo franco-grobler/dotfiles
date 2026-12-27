@@ -8,7 +8,7 @@
   ...
 }:
 let
-  inherit (pkgs.stdenv) isDarwin;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
 
   # GitHub is reached over ssh, so this only covers the occasional https
   # remote. Either way it stays off disk: the `store` helper would write the
@@ -173,6 +173,8 @@ in
         map-styles = "bold purple => syntax magenta, bold cyan => syntax blue";
         navigate = true;
         side-by-side = false;
+        # Installed by core/bat.nix; delta reads custom themes from bat's cache.
+        syntax-theme = "tokyonight_moon";
       };
     };
 

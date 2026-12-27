@@ -9,7 +9,8 @@ let
   wallpaper = "${config.home.homeDirectory}/Pictures/Wallpapers/tokyo-night.jpg";
 in
 {
-  home.file."Pictures/Wallpapers/tokyo-night.jpg".source = ./wallpapers/tokyo-night.jpg;
+  home.file."Pictures/Wallpapers/tokyo-night.jpg".source =
+    ./wallpapers/tokyo-night.jpg;
 
   services.hyprpaper = {
     enable = true;

@@ -7,7 +7,7 @@
 # github.com-personal ssh alias, which offers the personal key.
 let
   signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOVJfZJqxCPBNQDp1GCcoPRh4ykifHfzlAmedvc13Cm+";
-  personal = builtins.fromTOML (builtins.readFile ../personal/identity.toml);
+  personal = fromTOML (builtins.readFile ../personal/identity.toml);
 in
 {
   config,
@@ -35,8 +35,10 @@ in
             condition = "gitdir:${dir}/";
             contents = {
               user = { inherit (personal) email signingKey; };
-              url."git@github.com-personal:".insteadOf = "git@github.com:";
-              url."ssh://git@github.com-personal/".insteadOf = "ssh://git@github.com/";
+              url = {
+                "git@github.com-personal:".insteadOf = "git@github.com:";
+                "ssh://git@github.com-personal/".insteadOf = "ssh://git@github.com/";
+              };
             };
           })
           [
