@@ -121,4 +121,8 @@ claude-setup:
     if command -v claude >/dev/null; then
       claude mcp list 2>/dev/null | grep -q '^figma-desktop' ||
         claude mcp add --scope user --transport http figma-desktop http://127.0.0.1:3845/mcp
+      if [ -d "$HOME/Applications/FreeCAD.app" ] || command -v freecad >/dev/null; then
+        claude mcp list 2>/dev/null | grep -q '^freecad' ||
+          claude mcp add --scope user freecad -- uvx freecad-mcp
+      fi
     fi

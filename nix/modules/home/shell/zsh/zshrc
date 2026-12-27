@@ -9,17 +9,9 @@ bindkey '^L' vi-forward-word
 bindkey '^k' up-line-or-search
 bindkey '^j' down-line-or-search
 
-# Aliases
-alias awsp="source _awsp"
-
 if [[ "$(uname)" == 'Darwin' ]]; then
   # Homebrew (sets PATH, MANPATH, INFOPATH for bin/ and sbin/)
   eval "$(/opt/homebrew/bin/brew shellenv)"
-
-  # Rust builds (LLVM toolchain)
-  export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
-  export CC="/opt/homebrew/opt/llvm/bin/clang"
-  export AR="/opt/homebrew/opt/llvm/bin/llvm-ar"
 
   # Mole completions. `mole completion zsh` takes ~200ms, so its output is
   # cached and only regenerated when the mole binary is newer than the cache.

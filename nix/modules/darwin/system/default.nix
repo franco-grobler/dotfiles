@@ -2,6 +2,7 @@
 { features, ... }:
 {
   imports = with features; [
+    firewall
     host-name
     nix-daemon
     locale

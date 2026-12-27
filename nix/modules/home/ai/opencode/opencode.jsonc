@@ -7,7 +7,7 @@
         "type": "remote",
         "url": "http://127.0.0.1:3845/mcp",
       },
-      // Mirrors `mcpServers` in ../claude/settings.json.
+      // Claude Code gets it from `just claude-setup`.
       "freecad": {
         "type": "local",
         "command": ["uvx", "freecad-mcp"],

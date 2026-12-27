@@ -1,6 +1,6 @@
 # Aliases that are not owned by a single tool. Tool-specific ones live with
 # their tool (see just/).
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 let
   inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
 in
@@ -25,7 +25,9 @@ in
       }
     else if isDarwin then
       {
-        drawio = "$HOME/Applications/draw.io.app/Contents/MacOS/draw.io";
+        # A literal path, not $HOME: nushell gets these aliases too, and one it
+        # cannot parse stops its whole config from loading.
+        drawio = "${config.home.homeDirectory}/Applications/draw.io.app/Contents/MacOS/draw.io";
         reboot = "osascript -e 'tell app \"System Events\" to restart'";
         poweroff = "osascript -e 'tell app \"System Events\" to shut down'";
         suspend = "pmset sleepnow";

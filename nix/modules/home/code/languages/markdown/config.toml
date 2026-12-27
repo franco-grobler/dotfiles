@@ -364,7 +364,7 @@ stdin = true
 # Two worth knowing about: the `yq` preset wants mikefarah/yq (pkgs.yq-go),
 # not the python yq that pkgs.yq installs and that this tree has -- it exits
 # 0 and changes nothing, so yaml goes through oxfmt above instead.
-# clang-format exists here only via homebrew LLVM, which nix fmt cannot see.
+# clang-format exists here only in homebrew's LLVM, which is not on PATH.
 
 # The same, for linters: language = linter name. No nested definitions, so
 # only presets. Left off -- `panache lint` is wired into nvim-lint for prose

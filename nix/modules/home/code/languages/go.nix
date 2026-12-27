@@ -4,7 +4,7 @@
 {
   programs.go = {
     enable = true;
-    env.GOPATH = "${config.xdg.configHome}/.go";
+    env.GOPATH = "${config.xdg.dataHome}/go";
   };
 
   home.packages = with pkgs; [

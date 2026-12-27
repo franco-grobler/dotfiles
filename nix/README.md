@@ -111,6 +111,7 @@ home/
 
 darwin/                 base homebrew users home-manager
 ├── system/             nix-daemon locale macos-defaults touch-id zsh host-name
+│                       firewall
 ├── profile/            personal work
 └── hosts/              Francos-MacBook-Pro Francos-MacBook-Air CSLGPKPMH9Y4X
 

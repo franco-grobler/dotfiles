@@ -7,7 +7,7 @@
 set -euo pipefail
 
 is_nixos() {
-  [ -f "/etc/NixOS/release" ] && return 0
+  [ -f "/etc/NIXOS" ] && return 0
   command -v nixos-version &>/dev/null && return 0
   return 1
 }

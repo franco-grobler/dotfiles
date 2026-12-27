@@ -1,6 +1,11 @@
 # Rust: rustup, plus a cargo config that sends every project's build output
 # to one shared target directory.
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   programs.cargo = {
     enable = true;
@@ -26,6 +31,15 @@
       # CARGO_PROFILE_DEV_DEBUG=true, or with `[profile.dev] debug = true` in
       # the project's .cargo/config.toml.
       profile.dev.debug = "line-tables-only";
+    }
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+      # C code in build scripts is compiled with Homebrew's LLVM. Set here, not
+      # in the shell, so only cargo sees it. A CC or AR that is already in the
+      # environment, such as a dev shell's, still wins.
+      env = {
+        CC = "/opt/homebrew/opt/llvm/bin/clang";
+        AR = "/opt/homebrew/opt/llvm/bin/llvm-ar";
+      };
     };
   };
 
