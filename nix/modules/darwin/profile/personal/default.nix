@@ -1,7 +1,10 @@
 # Personal-only macOS apps, merged into the homebrew baseline.
 { config, features, ... }:
 {
-  imports = with features; [ samba-mount ];
+  imports = with features; [
+    proxy-discovery
+    samba-mount
+  ];
 
   dotfiles.sambaMount = {
     server = "router.trusted.lab.bamboo.grobler.fyi";
