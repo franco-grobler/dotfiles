@@ -114,7 +114,7 @@ in
           source-file ${tmuxConfigDir}/keybindings.conf
 
           # Reload the Home Manager-generated entrypoint, not this fragment.
-          bind R source-file ${tmuxConfigDir}/tmux.conf
+          bind R source-file ${tmuxConfigDir}/tmux.conf \; display-message "tmux config reloaded"
 
           # Must stay last. Home Manager emits plugin run-shell lines *before*
           # extraConfig, so the status-right in theme.conf wipes the
