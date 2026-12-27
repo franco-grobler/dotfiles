@@ -100,7 +100,13 @@ in
   ...
 }:
 {
-  imports = with features; [ forgejo-cli ];
+  # package-proxy and tweedill-npm depend on the homelab, so they are imported
+  # here rather than from `code`, which the work mac also gets.
+  imports = with features; [
+    forgejo-cli
+    package-proxy
+    tweedill-npm
+  ];
 
   programs = {
     git = {

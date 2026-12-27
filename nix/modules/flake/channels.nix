@@ -11,7 +11,7 @@
 # level, so `pkgs.neovim` is the unstable build everywhere without each module
 # having to know which channel its host runs.
 #
-# All three hosts currently use `channel = "stable"`, because nix-darwin and
+# Every host currently uses `channel = "stable"`, because nix-darwin and
 # home-manager are pinned to the matching release branch and nix-darwin asserts
 # that nixpkgs' release equals its own. To put a host on `channel = "unstable"`,
 # move both of those inputs to their `master` branch first:

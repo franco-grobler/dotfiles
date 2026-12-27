@@ -1,9 +1,8 @@
 # The lab package proxy: git-pkgs/proxy on the cache VM (homelab-infra ADR
 # 0046, runbook docs/runbooks/package-proxy.md, "Use it from the laptop"). It
 # caches OpenTofu providers, Go modules, npm packages and Docker Hub images.
-# It is read-only and needs no credentials, but it only resolves on the LAN: on
-# the work mac that needs /etc/resolver/lab.bamboo.grobler.fyi. The Docker
-# mirror is in container/colima/colima.yaml, because colima owns the daemon config.
+# It is read-only and needs no credentials, but it only resolves on the LAN.
+# Imported by the personal profile only: work installs must not depend on it.
 { lib, ... }:
 let
   proxy = "https://pkgs.k8s.lab.bamboo.grobler.fyi";
@@ -36,7 +35,7 @@ in
 
     # npm, and pnpm and bun, which read ~/.npmrc too. This can't fall back: off the
     # LAN or with the proxy down, installs fail. ~/.npmrc is unmanaged (it holds
-    # registry auth, see pnpm/), so only the default registry line is managed
+    # registry auth, see tweedill-npm.nix), so only the default registry line is managed
     # here. Any other unscoped `registry=` is replaced; scoped lines such as
     # @tweedill:registry= are left pointing at Forgejo. Publishing to npmjs needs
     # `--registry https://registry.npmjs.org/`, because the proxy is read-only.

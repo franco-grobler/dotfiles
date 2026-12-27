@@ -9,7 +9,7 @@ and there is no age or gpg key to carry between machines.
 | ssh auth             | 1Password ssh agent                             | `home/core/ssh/default.nix`  |
 | per-host ssh key     | `dotfiles.ssh.keys`, written by `just ssh-keys` | `home/core/ssh/default.nix`  |
 | GitHub token for nix | `op://Personal/Nix GitHub PAT/credential`       | `just nix-token`             |
-| @tweedill npm read   | `op://bamboo/Tweedill npm read/credential`      | `home/code/pnpm/default.nix` |
+| @tweedill npm read   | `op://bamboo/Tweedill npm read/password`        | `home/code/tweedill-npm.nix` |
 
 To reference a secret from a module, point at it by `op://` URI and read it at
 the point of use rather than baking in the value:
@@ -33,13 +33,6 @@ just nix-token 'op://Work/Nix GitHub PAT/credential' # or point it elsewhere
 That writes `~/.config/nix/nix.conf`, which is outside this repo. It is not
 managed by home-manager, so it survives `nix-switch` and has to be run once per
 machine.
-
-## A note on the token in git history
-
-An earlier `nix/nix.conf` committed an `access-tokens` line. That token had zero
-permissions — it only ever raised a rate limit — so it was deliberately not
-rotated and the history has not been rewritten. Do not read its presence as an
-outstanding incident.
 
 ## The linux host
 

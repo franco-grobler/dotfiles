@@ -92,13 +92,15 @@ home/
 ├── base.nix            core + shell — what every machine gets
 ├── dev.nix             vcs + code + ai + container
 ├── core/               xdg locale fonts unix-tools bat glow nh mole gpg ssh
-│                       nix-tools repo state-version
+│                       nix-tools repo state-version stow-links
 ├── shell/              zsh bash nushell shell-aliases starship atuin carapace
 │                       direnv just zoxide
 ├── terminal/           ghostty alacritty tmux tmuxinator sesh
-├── vcs/                git gh lazygit git-cliff jujutsu
+├── vcs/                git gh glab lazygit git-cliff jujutsu worktrunk
+│                       forgejo-cli (personal profile only)
 ├── code/               neovim languages atlas pnpm octave posting lazysql
-│   └── languages/      go python nix lua sh web tex markdown docker dlv misc
+│   │                   package-proxy tweedill-npm (personal profile only)
+│   └── languages/      go python rust nix lua sh web tex markdown docker dlv misc
 ├── ai/                 claude opencode cursor-cli
 ├── container/          docker-cli docker-contexts colima lazydocker
 ├── monitor/            btop htop fastfetch
@@ -108,7 +110,7 @@ home/
 └── profile/            personal work
 
 darwin/                 base homebrew users home-manager
-├── system/             nix-daemon locale macos-defaults touch-id
+├── system/             nix-daemon locale macos-defaults touch-id zsh host-name
 ├── profile/            personal work
 └── hosts/              Francos-MacBook-Pro Francos-MacBook-Air CSLGPKPMH9Y4X
 
@@ -150,6 +152,7 @@ A host file is a flat inventory of what the machine is made of:
       base
       dev
       terminal
+      monitor
       work
     ];
   };
@@ -161,12 +164,12 @@ home-manager hand-off, `trusted-users`, `system.primaryUser` and group
 membership all follow from it, so adding a host or a second person is a
 declaration rather than a grep. See `darwin/users.nix`.
 
-| Host                  | Class  | Takes                                                              |
-| --------------------- | ------ | ------------------------------------------------------------------ |
-| `Francos-MacBook-Pro` | darwin | base, dev, terminal, monitor, **personal**                         |
-| `Francos-MacBook-Air` | darwin | same as the Pro; kept until the Air is handed off                  |
-| `CSLGPKPMH9Y4X`       | darwin | base, dev, terminal, **work** — no `monitor`, no personal identity |
-| `nixos-x8664`         | nixos  | base, dev, terminal, monitor, **desktop**, **personal**            |
+| Host                  | Class  | Takes                                                         |
+| --------------------- | ------ | ------------------------------------------------------------- |
+| `Francos-MacBook-Pro` | darwin | base, dev, terminal, monitor, **personal**                    |
+| `Francos-MacBook-Air` | darwin | same as the Pro; kept until the Air is handed off             |
+| `CSLGPKPMH9Y4X`       | darwin | base, dev, terminal, monitor, **work** — no personal identity |
+| `nixos-x8664`         | nixos  | base, dev, terminal, monitor, **desktop**, **personal**       |
 
 The filename is the configuration name, so `darwin-rebuild switch --flake .`
 resolves by hostname. Stand-alone home-manager outputs exist too:
@@ -189,11 +192,11 @@ channels regardless of which it is based on:
 - `pkgs.unstable.foo` — always `nixpkgs-unstable`
 - `pkgs.stable.foo` — always the pinned release
 
-A cherry-pick list (`atlas`, `direnv`, `gh`, `neovim`, `opencode`, `panache`,
-`posting`, `uv`) is promoted from unstable to the top level on stable-based
-hosts, so modules never have to know which channel their host runs.
+A cherry-pick list (`atlas`, `direnv`, `gh`, `glab`, `neovim`, `opencode`,
+`panache`, `posting`, `uv`) is promoted from unstable to the top level on
+stable-based hosts, so modules never have to know which channel their host runs.
 
-All three hosts are based on the pinned release, because nix-darwin asserts that
+Every host is based on the pinned release, because nix-darwin asserts that
 nixpkgs' release matches its own branch. To base a host on unstable, move
 `nix-darwin` and `home-manager` to their `master` branches first.
 
@@ -221,7 +224,7 @@ nixpkgs' release matches its own branch. To base a host on unstable, move
 just nix-target # which output does this machine resolve to?
 just nix-build  # build it, don't activate
 just nix-switch # activate
-just nix-check  # evaluate all three hosts
+just nix-check  # build this system's hosts and run the nix lints
 just nix-update # refresh flake.lock
 ```
 

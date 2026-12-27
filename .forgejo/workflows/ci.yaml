@@ -51,6 +51,13 @@ jobs:
         working-directory: nix
         run: nix fmt -- --ci
 
+      # Not part of the flake check: that only sees nix/, and most scripts are in
+      # _scripts/. Same version as the dev shell's hook, settings in .shellcheckrc.
+      - name: Shellcheck
+        run: |
+          git ls-files -z '*.sh' |
+            xargs -0 nix shell --inputs-from ./nix nixpkgs#shellcheck --command shellcheck
+
       # Builds every host for this runner's system (nix/modules/flake/checks.nix),
       # plus the nix lints (statix, deadnix, nixf). The same command developers run
       # locally.

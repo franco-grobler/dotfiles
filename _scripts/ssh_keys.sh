@@ -99,7 +99,7 @@ while IFS= read -r host; do
     continue
   fi
   dst="$HOME/.ssh/${host}/key.pub"
-  mkdir -p -m 700 "$(dirname "$dst")"
+  (umask 077 && mkdir -p "$(dirname "$dst")")
   printf '%s\n' "${key[$host]}" >"$dst"
   chmod 600 "$dst"
   echo "wrote $dst (${from[$host]})"

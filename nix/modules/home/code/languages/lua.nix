@@ -2,7 +2,7 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    lua-language-server # fast-moving: 3.18.1 vs 3.19.1
+    lua-language-server
     stylua
   ];
 }

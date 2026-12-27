@@ -66,7 +66,7 @@ nix-test:
 nix-upgrade-check:
     -@_scripts/nix_upgrade_check.sh
 
-# Evaluate every host, not just this one.
+# Build every host for this system and run the nix lints.
 [group('Nix')]
 [working-directory("nix")]
 nix-check:

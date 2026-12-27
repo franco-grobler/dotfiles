@@ -1,4 +1,4 @@
-# Native dockerd. The macs run colima instead, because they have no choice; here
+# Native dockerd. The macs use a VM or a remote context instead; here
 # the daemon runs directly on the host with no VM in the way.
 #
 # `pkgs.docker` ships buildx and compose as CLI plugins, so `docker buildx` and

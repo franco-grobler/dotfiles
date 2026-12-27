@@ -1,4 +1,4 @@
--- terraform extra: terraformls, treesitter terraform + hcl, tflint,
+-- terraform extra: terraformls, treesitter terraform + hcl,
 -- and a telescope picker for the registry.
 return {
   { import = "lazyvim.plugins.extras.lang.terraform" },

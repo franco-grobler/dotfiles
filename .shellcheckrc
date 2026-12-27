@@ -1,0 +1,6 @@
+# Read by the shellcheck hook, CI and the editor. The scripts under nix/ that
+# writeShellApplication wraps have no shebang, hence the explicit shell.
+shell=bash
+external-sources=true
+# Lets `. "${root}/_scripts/..."` resolve.
+source-path=SCRIPTDIR/..

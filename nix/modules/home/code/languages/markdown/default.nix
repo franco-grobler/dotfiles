@@ -12,9 +12,9 @@
 # and nvim/lua/plugins/lang/markdown.lua, which have to agree with this or the
 # editor and `nix fmt` rewrite each other's output on every save.
 #
-# panache is on the unstable cherry-pick list: 26.05 carries 2.47, which
-# escapes shortcut reference links (`[dendritic]` -> `\[dendritic\]`) when it
-# formats GFM, and would mangle this repo's own READMEs.
+# panache is on the unstable cherry-pick list because old releases (2.47) escape
+# shortcut reference links (`[dendritic]` -> `\[dendritic\]`) when they format
+# GFM, which would mangle this repo's own READMEs.
 { pkgs, ... }:
 {
   home.packages = with pkgs; [

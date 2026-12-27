@@ -8,7 +8,7 @@
 #
 # Mole knows nothing about the XDG-placed stores this config uses (nix, the
 # pnpm store under ~/.local/share, rustup, GOMODCACHE), so it does not replace
-# their own pruning -- nh clean, `pnpm store prune`, cargo-sweep.
+# their own pruning -- the nix-gc daemon, `pnpm store prune`, cargo-sweep.
 {
   config,
   lib,

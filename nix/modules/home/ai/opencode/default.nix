@@ -5,7 +5,7 @@
   ...
 }:
 {
-  # macOS gets opencode from Homebrew (anomalyco/tap/opencode); install the
+  # macOS gets opencode from Homebrew (darwin/homebrew.nix); install the
   # nix build (tracked on unstable via channels.nix) everywhere else.
   home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [
     pkgs.opencode

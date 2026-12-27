@@ -51,6 +51,13 @@ repos:
         language: system
         files: \.nix$
 
+      # Settings are in .shellcheckrc. CI runs the same check over every script.
+      - id: shellcheck
+        name: shellcheck
+        entry: shellcheck
+        language: system
+        files: \.sh$
+
       # The repo is public: a secret has to be stopped here, before it is in a
       # commit, because once pushed it is out no matter what is rewritten
       # later. CI (.forgejo/workflows/secrets.yaml) scans the whole history

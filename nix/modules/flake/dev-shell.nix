@@ -35,6 +35,7 @@
           statix
           deadnix
           nixf-diagnose
+          shellcheck
 
           # The secret scan: the gitleaks hook on what is staged, and
           # .forgejo/workflows/secrets.yaml on the whole history. The repo is

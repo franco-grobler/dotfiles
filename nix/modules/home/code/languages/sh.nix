@@ -4,7 +4,7 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    bash-language-server # fast-moving: 5.6.0 vs 5.8.1
+    bash-language-server
     shfmt
     shellcheck # also what bash-language-server uses for its diagnostics
   ];

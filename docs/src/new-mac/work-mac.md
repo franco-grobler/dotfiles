@@ -9,8 +9,8 @@ is different.
 
 - **Account**: `franco.grobler`. The personal hosts use `francogrobler` (Air)
   and `franco-grobler` (Pro).
-- **Home modules**: `base`, `dev`, `terminal`, `work`. It leaves out `monitor`
-  and the personal identity.
+- **Home modules**: `base`, `dev`, `terminal`, `monitor`, `work`. It leaves out
+  the personal identity.
 - **System modules**: `base` and `work`. `darwin/profile/work/default.nix` adds
   its brews and casks on top of the baseline in `darwin/homebrew.nix`.
 - **No App Store apps**: the App Store is disabled on this Mac, so `mas` and
@@ -22,7 +22,7 @@ is different.
 
 - the Cloudsmiths commit email and its own SSH signing key, which is also the
   github.com auth key;
-- `awscli2`, `google-cloud-sdk`, `kubectl` and `kubernetes-helm`;
+- `google-cloud-sdk`, `kubectl`, `kubelogin` and `kubernetes-helm`;
 - an empty `dotfiles.sessions`, for work tmuxinator layouts still to be added.
 
 ## Checklist
@@ -47,6 +47,22 @@ is different.
   run it again.
 - [ ] [After the first switch](after-switch.md): `just ssh-keys`, switch the
   remote to SSH, `direnv allow`, `just claude-setup`.
+
+## Leftover homelab lines in `~/.npmrc`
+
+Earlier versions of this config pointed npm at the homelab on every Mac. A
+switch no longer adds those lines, but it does not remove them either, and the
+leftover `_authToken` line stops npm from loading the file. If the work Mac was
+ever switched before this changed, run once:
+
+```bash
+sed -i.bak -e '/bamboo\.grobler\.fyi/d' -e '/Lab package proxy/d' \
+  -e '/^; Bypass for one command: npm_config_registry/d' ~/.npmrc
+```
+
+If the Mac had a work `registry=` line before that, add it back by hand: the old
+activation script replaced it. Restart colima to drop the Docker Hub mirror, and
+open a new shell (restart tmux too) to drop the old variables.
 
 ## Apps already installed
 

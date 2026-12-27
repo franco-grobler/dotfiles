@@ -2,7 +2,7 @@
 -- nil_ls is swapped for nixd, which evaluates this flake and so completes
 -- nixpkgs packages and nix-darwin/nixos/home-manager options.
 -- Your own toolchain (nixfmt, statix) is installed in
--- nix/modules/home/code/languages.nix.
+-- nix/modules/home/code/languages/nix.nix.
 return {
   { import = "lazyvim.plugins.extras.lang.nix" },
   {

@@ -60,9 +60,7 @@ return {
       servers = {
         marksman = { enabled = false },
 
-        -- `mason = false` because nix already provides the binary -- the
-        -- extra left marksman on Mason's default, so it was being installed
-        -- twice.
+        -- From nix, not Mason; see core/lsp.lua.
         panache = { mason = false },
       },
     },

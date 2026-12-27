@@ -1,5 +1,5 @@
 # Aliases that are not owned by a single tool. Tool-specific ones live with
-# their tool (see just.nix).
+# their tool (see just/).
 { pkgs, ... }:
 let
   inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;

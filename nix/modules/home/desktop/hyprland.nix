@@ -40,7 +40,7 @@ in
     xwayland.enable = true;
     systemd.variables = [ "--all" ];
     # The settings below are hyprlang; pin it rather than inherit the default,
-    # which flips to "lua" at stateVersion 26.05.
+    # which is "lua" from stateVersion 26.05.
     configType = "hyprlang";
 
     settings = {

@@ -8,7 +8,7 @@ be listed by hand, and a file's location gives it its name.
 | --------------------- | ------ | ------------------------------------------------------- |
 | `Francos-MacBook-Pro` | darwin | base, dev, terminal, monitor, **personal**              |
 | `Francos-MacBook-Air` | darwin | same as the Pro; kept until the Air is handed off       |
-| `CSLGPKPMH9Y4X`       | darwin | base, dev, terminal, **work**                           |
+| `CSLGPKPMH9Y4X`       | darwin | base, dev, terminal, monitor, **work**                  |
 | `nixos-x8664`         | nixos  | base, dev, terminal, monitor, **desktop**, **personal** |
 
 This book covers:

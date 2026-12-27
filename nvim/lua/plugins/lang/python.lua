@@ -1,4 +1,4 @@
--- python extra: ruff (lint + format) and basedpyright/pyright, treesitter
+-- python extra: ruff (lint + format) and ty (see below), treesitter
 -- ninja + rst, neotest-python, and nvim-dap-python for debugging.
 return {
   { import = "lazyvim.plugins.extras.lang.python" },

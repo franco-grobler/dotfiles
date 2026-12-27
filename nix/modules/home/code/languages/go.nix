@@ -9,7 +9,7 @@
 
   home.packages = with pkgs; [
     gopls
-    gofumpt # fast-moving: 0.10.0 vs 0.12.0
+    gofumpt
     gotools # provides goimports
     golangci-lint
 
@@ -17,10 +17,7 @@
     # language server (`templ lsp`) -- see nvim/lua/plugins/lang/templ.lua.
     templ
 
-    # The debugger nvim-dap-go drives. Unlike the other debug adapters this
-    # is a plain CLI resolved from PATH, so it belongs here rather than in
-    # Mason -- its config is next door in dlv/, which until now was
-    # configuring a binary nothing installed.
+    # The debugger nvim-dap-go drives. Its config is next door in dlv/.
     delve
   ];
 }

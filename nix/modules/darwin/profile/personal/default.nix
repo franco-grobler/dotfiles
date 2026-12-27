@@ -11,6 +11,16 @@
     }/Network/Bamboo-Share";
   };
 
+  # Appended to the settings every mac gets (darwin/system/nix-daemon.nix). Not
+  # on the work mac, which should not trust a key from the homelab.
+  environment.etc."nix/nix.custom.conf".text = ''
+    # The homelab's pull-through cache (homelab-infra, docs/runbooks/nix-cache.md).
+    # It advertises priority 10, so it is tried before cache.nixos.org's 40.
+    # The key is `nix_cache_public_key` in that repo's group_vars/all.yml.
+    extra-substituters = http://cache.k8s.lab.bamboo.grobler.fyi
+    extra-trusted-public-keys = cache.k8s.lab.bamboo.grobler.fyi-1:PvYD0it5/w9fPBsDp0lI1xzr8Twe1jfKcfD2ouR1swY=
+  '';
+
   homebrew = {
     brews = [
       "cocoapods"

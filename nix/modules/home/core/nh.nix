@@ -20,7 +20,8 @@ in
   programs.nh = {
     enable = true;
     # On darwin every generation is a root-owned system one, out of a user
-    # agent's reach, so cleanup there is by hand: `sudo nh clean all`.
+    # agent's reach, so the nix-gc daemon in
+    # darwin/system/nix-daemon.nix collects them instead.
     clean = {
       enable = !isDarwin;
       extraArgs = "--keep-since 7d --keep 2";

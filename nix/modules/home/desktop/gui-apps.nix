@@ -1,6 +1,6 @@
 # Graphical applications for the linux desktop (Omarchy defaults first).
 # macOS GUI apps come from homebrew casks instead — see darwin/homebrew.nix.
-# Browsers (Chrome, Firefox, Zen) live in browsers.nix.
+# Browsers (Chrome, Firefox, Zen) live in browsers/.
 { pkgs, ... }:
 {
   home.packages = with pkgs; [

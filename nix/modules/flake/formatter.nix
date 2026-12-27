@@ -33,7 +33,7 @@
             stylua
 
             # Below this line: the external formatters panache hands
-            # fenced code blocks to (oxfmt above does both). The list has
+            # fenced code blocks to (oxfmt does both). The list has
             # to track [formatters] in
             # modules/home/code/languages/markdown/config.toml: a tool
             # missing here is not an error, it is a code block that quietly
