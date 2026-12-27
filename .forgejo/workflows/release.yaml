@@ -1,28 +1,23 @@
 # Every merge to main cuts a release: git-cliff picks the next version from the
-# conventional commits since the last tag, rewrites CHANGELOG.md, and the job
-# commits that, tags it and publishes a Forgejo release with the new section.
+# conventional commits since the last tag, and the job publishes a Forgejo
+# release with their notes. Forgejo creates the tag along with the release.
 #
-# No loop: the commit this job pushes only touches CHANGELOG.md, which
-# `paths-ignore` filters out. Pushes made with the automatic token don't start
-# workflows either, but that stops being true if this ever moves to a personal
-# token -- the filter is the guard that survives that.
-#
-# If main is protected, the automatic token needs to be allowed to push to it,
-# or the push of the release commit is rejected.
+# Nothing is committed: the notes live on the Releases page, not in a
+# CHANGELOG.md. main is protected, and Forgejo answers a push to a protected
+# branch made with the automatic token with an internal server error, whatever
+# the branch's allow list says.
 name: Release
 
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - CHANGELOG.md
   workflow_dispatch:
 
 permissions:
   contents: write
 
 # Releases are serial: two merges in quick succession must not both pick the
-# same next version. Never cancel one halfway through a push.
+# same next version. Never cancel one halfway through.
 concurrency:
   group: release
   cancel-in-progress: false
@@ -55,23 +50,21 @@ jobs:
 
           current=$(git describe --tags --abbrev=0)
           # --output - matters: cliff.toml sets `output`, and without an
-          # override --bumped-version truncates CHANGELOG.md.
+          # override git-cliff writes to that file instead of stdout.
           next=$(cliff --bumped-version --output -)
           if [ "$next" = "$current" ]; then
             echo "Nothing releasable since $current"
             exit 0
           fi
 
-          cliff --bump --output CHANGELOG.md
-          git config user.name "forgejo-actions[bot]"
-          git config user.email "forgejo-actions@noreply.localhost"
-          git commit --all --message "chore(release): $next"
-          git tag "$next"
-          git push --atomic origin HEAD:main "$next"
+          # The same flags as `just preview-changelog`.
+          cliff --unreleased --bump --strip header --output - >"$RUNNER_TEMP/notes.md"
 
-          cliff --latest --strip header --output "$RUNNER_TEMP/notes.md"
-          jq -n --arg tag "$next" --rawfile body "$RUNNER_TEMP/notes.md" \
-            '{tag_name: $tag, name: $tag, body: $body}' |
+          # One request creates both the tag and the release, so a failure
+          # leaves neither behind and the job can simply be run again.
+          jq -n --arg tag "$next" --arg sha "$GITHUB_SHA" \
+            --rawfile body "$RUNNER_TEMP/notes.md" \
+            '{tag_name: $tag, target_commitish: $sha, name: $tag, body: $body}' |
             curl --fail-with-body --silent --show-error \
               -H "Authorization: token $TOKEN" \
               -H "Content-Type: application/json" \

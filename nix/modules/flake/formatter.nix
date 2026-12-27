@@ -54,7 +54,6 @@
 
           # Generated: owned by a tool, not by hand.
           global.excludes = [
-            "CHANGELOG.md" # git-cliff
             "nvim/lazy-lock.json" # lazy.nvim
             "nvim/lazyvim.json" # LazyVim
             "nvim/spell/*"

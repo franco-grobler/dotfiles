@@ -3,11 +3,7 @@ set export
 default:
     just --list
 
-# CHANGELOG.md is written by .forgejo/workflows/release.yaml on every merge to
-# main, so this only prints -- a local rewrite would conflict with the release
-# commit.
-#
-# Preview the changelog section the next release will get.
+# Preview the notes the next release will get (.forgejo/workflows/release.yaml).
 [group('Chores')]
 preview-changelog:
     git cliff -r . --unreleased --bump --strip header --output -
