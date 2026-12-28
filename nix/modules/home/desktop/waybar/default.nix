@@ -31,7 +31,7 @@
       ];
 
       "custom/omarchy" = {
-        format = "󰣇";
+        format = "󱄅";
         tooltip = "Omarchy menu (Super+Alt+Space)";
         on-click = "omarchy-menu";
       };

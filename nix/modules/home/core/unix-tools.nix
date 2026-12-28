@@ -20,7 +20,6 @@
       ripgrep
       scc
       sshs
-      stow
       tree
       wget
       wireguard-tools
