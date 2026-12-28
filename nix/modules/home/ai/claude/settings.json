@@ -11,7 +11,7 @@
       "Bash(gh pr comment *)",
       "Bash(gh pr edit *)"
     ],
-    "deny": ["Bash(git push:*)"],
+    "deny": ["Bash(git push:*)", "Bash(git pushf:*)"],
     "ask": [
       "Bash(gh pr merge *)",
       "Bash(fj pr merge *)",

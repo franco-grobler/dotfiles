@@ -30,6 +30,6 @@ Nothing secret is committed. Refer to a secret by its `op://` URI and read it
 where it is used:
 
 ```nix
-home.sessionVariables.SOME_API_KEY = "op://Personal/Some Service/credential";
+home.sessionVariables.SOME_API_KEY = "op://Private/Some Service/credential";
 home.shellAliases.some-cli = "SOME_API_KEY=$(op read $SOME_API_KEY) some-cli";
 ```

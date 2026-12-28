@@ -11,7 +11,7 @@
 #
 # Everything tracked is covered, the program configs under modules/home/**
 # included, except files a tool regenerates (global.excludes) and types nothing
-# formats: tmux, ghostty, btop, htop, octave and Xresources configs.
+# formats: tmux, ghostty, btop and Xresources configs.
 { lib, ... }:
 {
   perSystem =

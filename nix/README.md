@@ -77,7 +77,6 @@ A folder's `default.nix` is therefore just a list:
 {
   imports = with features; [
     btop
-    htop
     fastfetch
   ];
 }
@@ -95,17 +94,17 @@ home/
 │                       nix-tools repo state-version stow-links
 ├── shell/              zsh bash nushell shell-aliases starship atuin carapace
 │                       direnv just zoxide
-├── terminal/           ghostty alacritty tmux tmuxinator sesh
+├── terminal/           ghostty tmux tmuxinator sesh
 ├── vcs/                git gh glab lazygit git-cliff jujutsu worktrunk
 │                       forgejo-cli (personal profile only)
-├── code/               neovim languages atlas npm pnpm octave posting lazysql
+├── code/               neovim languages atlas npm pnpm octave posting
 │   │                   package-proxy tweedill-npm (personal profile only)
 │   └── languages/      go python rust nix lua sh web tex markdown docker dlv misc
 ├── ai/                 claude opencode cursor-cli
 ├── container/          docker-cli docker-contexts colima lazydocker
-├── monitor/            btop htop fastfetch
-├── desktop/            hyprland hypridle hyprlock hyprpaper waybar rofi mako
-│                       walker omarchy theme browsers gui-apps wallpapers
+├── monitor/            btop fastfetch
+├── desktop/            hyprland hypridle hyprlock hyprpaper waybar walker mako
+│                       alacritty omarchy theme browsers gui-apps wallpapers
 │                       pointer xresources                  (linux only)
 └── profile/            personal work
 
@@ -243,7 +242,7 @@ sops/age key to carry between machines.
 To add a secret, reference it by `op://` URI and read it at the point of use:
 
 ```nix
-home.sessionVariables.SOME_API_KEY = "op://Personal/Some Service/credential";
+home.sessionVariables.SOME_API_KEY = "op://Private/Some Service/credential";
 home.shellAliases.some-cli = "SOME_API_KEY=$(op read $SOME_API_KEY) some-cli";
 ```
 

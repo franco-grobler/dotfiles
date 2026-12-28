@@ -54,6 +54,8 @@ in
           prettylog = "log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(r) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative";
           # Force-push that refuses if the remote has commits you have not
           # integrated, even after a background fetch updated the lease.
+          # Any alias that pushes also has to be denied by name in
+          # ai/claude/settings.json and ai/opencode/opencode.jsonc.
           pushf = "push --force-with-lease --force-if-includes";
           root = "rev-parse --show-toplevel";
         };

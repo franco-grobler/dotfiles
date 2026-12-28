@@ -39,5 +39,7 @@
     { "action": "shell", "resource": "fj * pr merge *", "effect": "ask" },
     { "action": "shell", "resource": "git-cliff *", "effect": "ask" },
     { "action": "shell", "resource": "git push *", "effect": "deny" },
+    // The force-push alias in vcs/git.nix.
+    { "action": "shell", "resource": "git pushf *", "effect": "deny" },
   ],
 }

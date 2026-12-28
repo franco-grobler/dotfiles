@@ -8,14 +8,14 @@ and there is no age or gpg key to carry between machines.
 | git commit signing   | 1Password ssh key, via `op-ssh-sign`            | `home/vcs/git.nix`           |
 | ssh auth             | 1Password ssh agent                             | `home/core/ssh/default.nix`  |
 | per-host ssh key     | `dotfiles.ssh.keys`, written by `just ssh-keys` | `home/core/ssh/default.nix`  |
-| GitHub token for nix | `op://Personal/Nix GitHub PAT/credential`       | `just nix-token`             |
+| GitHub token for nix | `op://Private/Nix GitHub PAT/credential`        | `just nix-token`             |
 | @tweedill npm read   | `op://bamboo/Tweedill npm read/password`        | `home/code/tweedill-npm.nix` |
 
 To reference a secret from a module, point at it by `op://` URI and read it at
 the point of use rather than baking in the value:
 
 ```nix
-home.sessionVariables.SOME_API_KEY = "op://Personal/Some Service/credential";
+home.sessionVariables.SOME_API_KEY = "op://Private/Some Service/credential";
 home.shellAliases.some-cli = "SOME_API_KEY=$(op read $SOME_API_KEY) some-cli";
 ```
 

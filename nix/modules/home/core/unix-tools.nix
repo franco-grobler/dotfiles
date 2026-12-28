@@ -5,7 +5,6 @@
   home.packages =
     with pkgs;
     [
-      bottom
       chafa
       cmatrix
       cowsay

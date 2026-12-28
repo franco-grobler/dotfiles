@@ -7,8 +7,6 @@
     languages
     npm
     pnpm
-    octave
     posting
-    lazysql
   ];
 }

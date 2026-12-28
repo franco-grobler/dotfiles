@@ -3,7 +3,6 @@
 {
   imports = with features; [
     btop
-    htop
     fastfetch
   ];
 }

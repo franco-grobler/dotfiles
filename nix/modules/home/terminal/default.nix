@@ -3,7 +3,6 @@
 {
   imports = with features; [
     ghostty
-    alacritty
     tmux
     tmuxinator
     sesh

@@ -1,4 +1,4 @@
-# Application launcher, Omarchy-style. Walker replaces wofi/rofi as the
+# Application launcher, Omarchy-style. Walker is the
 # Super+Space launcher and backs the Omarchy menu (`omarchy-menu`,
 # Super+Alt+Space) plus clipboard and dmenu modes.
 #

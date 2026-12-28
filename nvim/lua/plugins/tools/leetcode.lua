@@ -1,6 +1,9 @@
 return {
   {
     "kawre/leetcode.nvim",
+    -- `nvim leetcode` starts it from VimEnter, so it has to be loaded by then.
+    lazy = vim.fn.argv(0, -1) ~= "leetcode",
+    cmd = "Leet",
     build = ":TSUpdate html", -- if you have `nvim-treesitter` installed
     dependencies = {
       "nvim-telescope/telescope.nvim",

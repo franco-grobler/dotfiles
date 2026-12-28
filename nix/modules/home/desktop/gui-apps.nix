@@ -5,7 +5,6 @@
 {
   home.packages = with pkgs; [
     _1password-gui
-    alacritty
     blueman
     freecad-wayland
     ghostty

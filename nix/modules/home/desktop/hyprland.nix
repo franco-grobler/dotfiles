@@ -253,7 +253,7 @@ in
         "SUPER, slash, exec, $passwordManager"
         "SUPER, Y, exec, $webapp=https://youtube.com/"
 
-        # Launcher + Omarchy menu (Walker replaces wofi/rofi).
+        # Launcher + Omarchy menu (both Walker).
         "SUPER, Space, exec, $menu"
         "SUPER ALT, Space, exec, $omarchyMenu"
         "SUPER SHIFT, Space, exec, pkill -SIGUSR1 waybar"
