@@ -7,10 +7,10 @@
         "type": "remote",
         "url": "http://127.0.0.1:3845/mcp",
       },
-      // Claude Code gets it from `just claude-setup`.
+      // Claude Code gets it from `just claude-setup`; Renovate bumps both.
       "freecad": {
         "type": "local",
-        "command": ["uvx", "freecad-mcp"],
+        "command": ["uvx", "freecad-mcp@0.1.34"],
       },
       // Bundled with the Claude Code plugins of the same name. Pinned, so npx
       // never runs a release minutes old; Renovate bumps them (renovate.json5).
@@ -35,6 +35,8 @@
   // The last matching rule wins.
   "permissions": [
     { "action": "shell", "resource": "gh pr merge *", "effect": "ask" },
+    { "action": "shell", "resource": "fj pr merge *", "effect": "ask" },
+    { "action": "shell", "resource": "fj * pr merge *", "effect": "ask" },
     { "action": "shell", "resource": "git-cliff *", "effect": "ask" },
     { "action": "shell", "resource": "git push *", "effect": "deny" },
   ],

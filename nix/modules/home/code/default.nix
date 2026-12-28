@@ -5,6 +5,7 @@
     atlas
     neovim
     languages
+    npm
     pnpm
     octave
     posting

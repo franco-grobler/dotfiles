@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 {
   programs.zsh = {
     enable = true;
@@ -24,18 +24,27 @@
       unset _zcompdump _zcompdump_stale
     '';
 
-    initContent = ''
-      # hm-session-vars.sh guards itself with __HM_SESS_VARS_SOURCED, which is
-      # exported and therefore inherited by every child process. Long-lived
-      # parents (the tmux server, Ghostty) keep that flag set across a rebuild,
-      # so shells they spawn skip the guard and keep the *old* values of
-      # STARSHIP_CONFIG, EDITOR, etc. Re-source it unconditionally.
-      unset __HM_SESS_VARS_SOURCED
-      . "${config.home.profileDirectory}/etc/profile.d/hm-session-vars.sh"
+    initContent = lib.mkMerge [
+      # `just -g profile_zsh`: the first and last thing in .zshrc.
+      (lib.mkOrder 100 ''
+        if [[ -n $ZSH_PROFILE_STARTUP ]]; then zmodload zsh/zprof; fi
+      '')
+      (lib.mkOrder 3000 ''
+        if [[ -n $ZSH_PROFILE_STARTUP ]]; then zprof; fi
+      '')
+      ''
+        # hm-session-vars.sh guards itself with __HM_SESS_VARS_SOURCED, which is
+        # exported and therefore inherited by every child process. Long-lived
+        # parents (the tmux server, Ghostty) keep that flag set across a rebuild,
+        # so shells they spawn skip the guard and keep the *old* values of
+        # STARSHIP_CONFIG, EDITOR, etc. Re-source it unconditionally.
+        unset __HM_SESS_VARS_SOURCED
+        . "${config.home.profileDirectory}/etc/profile.d/hm-session-vars.sh"
 
-      # Dotfiles
-      source "${config.xdg.configHome}/zsh/zshrc"
-    '';
+        # Dotfiles
+        source "${config.xdg.configHome}/zsh/zshrc"
+      ''
+    ];
   };
 
   xdg.configFile."zsh/zshrc".source = ./zshrc;

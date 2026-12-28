@@ -1,7 +1,7 @@
 {
   // Read by the homelab's Renovate instance. Covers what flake.lock does not,
   // which today is the actions pinned in .forgejo/workflows and the npx
-  // packages in opencode.jsonc.
+  // and uvx packages in opencode.jsonc and the justfile.
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: [
     "config:recommended",
@@ -21,6 +21,12 @@
         '"npx", "-y", "(?<depName>@?[^"@]+)@(?<currentValue>[0-9][^"]*)"',
       ],
       datasourceTemplate: "npm",
+    },
+    {
+      customType: "regex",
+      managerFilePatterns: ["/(^|/)opencode\\.jsonc$/", "/(^|/)justfile$/"],
+      matchStrings: ['"(?<depName>freecad-mcp)@(?<currentValue>[0-9][^"]*)"'],
+      datasourceTemplate: "pypi",
     },
   ],
 }

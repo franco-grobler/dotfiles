@@ -29,13 +29,21 @@ let
       lib.getExe' pkgs._1password-gui "op-ssh-sign";
 in
 {
+  # `git cleanup`. A script on PATH, as it is too long for an alias.
+  home.packages = [
+    (pkgs.writeShellApplication {
+      name = "git-cleanup";
+      runtimeInputs = [ pkgs.git ];
+      text = builtins.readFile ./git-cleanup.sh;
+    })
+  ];
+
   programs = {
     git = {
       enable = true;
       settings = {
         alias = {
           add-and-commit = "!f() { git add \"$1\" && git commit -m \"$2\"; }; f";
-          cleanup = "!git branch --merged | grep -v '\\*\\|main\\|master\\|develop' | xargs -n 1 -r git branch -d";
           # Re-index everything so newly .gitignore'd files drop out of tracking.
           cleanup-untracked = "!git rm -r --cached -q . && git add .";
           # Structural (syntax-aware) diff via difftastic, for when delta's

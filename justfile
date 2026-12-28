@@ -118,7 +118,11 @@ claude-setup:
       claude mcp list 2>/dev/null | grep -q '^figma-desktop' ||
         claude mcp add --scope user --transport http figma-desktop http://127.0.0.1:3845/mcp
       if [ -d "$HOME/Applications/FreeCAD.app" ] || command -v freecad >/dev/null; then
-        claude mcp list 2>/dev/null | grep -q '^freecad' ||
-          claude mcp add --scope user freecad -- uvx freecad-mcp
+        # Pinned, and re-added when the pin moves. Renovate bumps it.
+        freecad="freecad-mcp@0.1.34"
+        if ! claude mcp list 2>/dev/null | grep '^freecad' | grep -qF "uvx $freecad "; then
+          claude mcp remove --scope user freecad >/dev/null 2>&1 || true
+          claude mcp add --scope user freecad -- uvx "$freecad"
+        fi
       fi
     fi

@@ -19,5 +19,8 @@ local g = vim.g
 -- lua/plugins/lang/python.lua.
 g.lazyvim_python_lsp = "ty"
 
--- Preview compiled PDFs in Skim.
-g.vimtex_view_method = "skim"
+-- Preview compiled PDFs in Skim on macOS, zathura on Linux.
+g.vimtex_view_method = vim.fn.has("mac") == 1 and "skim" or "zathura"
+-- A project that needs a full TeX Live brings latexmk in its own shell.
+g.vimtex_compiler_method = vim.fn.executable("latexmk") == 1 and "latexmk"
+  or "tectonic"

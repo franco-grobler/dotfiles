@@ -230,26 +230,6 @@ in
           }
         ];
       };
-
-      "Personal site" = {
-        root = "~/Code/Personal/franco-grobler.github.io";
-        windows = [
-          { name = "editor"; }
-          {
-            name = "dev";
-            layout = "even-horizontal";
-            panes = [
-              "."
-              "."
-            ];
-          }
-          {
-            name = "portfolio";
-            root = "~/Code/Personal/porfolio";
-          }
-        ];
-      };
-
     };
   };
 

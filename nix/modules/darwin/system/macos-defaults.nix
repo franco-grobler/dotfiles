@@ -2,6 +2,7 @@
 let
   user = config.system.primaryUser;
   home = config.users.users.${user}.home;
+  screenshots = "${home}/Desktop/Screenshots";
 in
 {
   system = {
@@ -93,7 +94,7 @@ in
         ShowSeconds = true;
       };
       screencapture = {
-        location = "~/Desktop/Screenshots";
+        location = screenshots;
         target = "file";
       };
       trackpad = {
@@ -166,6 +167,9 @@ in
     # replace the whole AppleSymbolicHotKeys dict and reset every other
     # shortcut to its default.
     activationScripts.postActivation.text = ''
+      # macOS saves to the desktop when the folder set above is missing.
+      sudo --user=${user} -- mkdir -p '${screenshots}'
+
       echo "disabling input-source shortcuts..." >&2
       sudo --user=${user} -- defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add \
         60 '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>262144</integer></array><key>type</key><string>standard</string></dict></dict>' \

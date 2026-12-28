@@ -98,7 +98,7 @@ home/
 ├── terminal/           ghostty alacritty tmux tmuxinator sesh
 ├── vcs/                git gh glab lazygit git-cliff jujutsu worktrunk
 │                       forgejo-cli (personal profile only)
-├── code/               neovim languages atlas pnpm octave posting lazysql
+├── code/               neovim languages atlas npm pnpm octave posting lazysql
 │   │                   package-proxy tweedill-npm (personal profile only)
 │   └── languages/      go python rust nix lua sh web tex markdown docker dlv misc
 ├── ai/                 claude opencode cursor-cli

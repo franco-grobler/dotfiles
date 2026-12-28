@@ -6,28 +6,39 @@ let
   # and its auth both go in ~/.npmrc, so every project resolves them.
   tweedillRegistry = "//forgejo.apps.lab.bamboo.grobler.fyi/api/packages/tweedill/npm/";
 
-  # npm, npx, pnpm and pnpx resolve $TWEEDILL_NPM_TOKEN from its op:// reference
-  # the first time one of them runs, then keep the value in the shell's
-  # environment, so op prompts once per shell rather than at every startup or
-  # every install. If op fails, the reference stays and the command still runs,
-  # just without access to the private scope.
+  # npm, npx, pnpm and pnpx get the token only when they need the registry: an
+  # install-like subcommand, or a mention of @tweedill. It is read on first use
+  # and kept in a variable that is not exported, so op prompts once per shell and
+  # `npm run`, or anything else started from here, never sees it. If op fails, the
+  # reference stays and the command still runs, just without the private scope.
   opWrappers = ''
-    __tweedill_npm_token() {
-      case "$TWEEDILL_NPM_TOKEN" in
+    __tweedill_npm() {
+      local arg needed=
+      for arg in "$@"; do
+        case "$arg" in
+          install|i|ci|add|update|up|upgrade|outdated|view|info|audit|dedupe|fetch|*@tweedill/*)
+            needed=1
+            ;;
+        esac
+      done
+      if [ -z "$needed" ]; then
+        command "$@"
+        return
+      fi
+      case "''${__tweedill_npm_token:=$TWEEDILL_NPM_TOKEN}" in
         op://*)
-          local token
-          if token=$(op read "$TWEEDILL_NPM_TOKEN"); then
-            export TWEEDILL_NPM_TOKEN="$token"
-          else
+          if ! __tweedill_npm_token=$(op read "$TWEEDILL_NPM_TOKEN"); then
+            __tweedill_npm_token=
             echo "op: could not read TWEEDILL_NPM_TOKEN; @tweedill/* will 401" >&2
           fi
           ;;
       esac
+      TWEEDILL_NPM_TOKEN="''${__tweedill_npm_token:-$TWEEDILL_NPM_TOKEN}" command "$@"
     }
-    npm() { __tweedill_npm_token; command npm "$@"; }
-    npx() { __tweedill_npm_token; command npx "$@"; }
-    pnpm() { __tweedill_npm_token; command pnpm "$@"; }
-    pnpx() { __tweedill_npm_token; command pnpx "$@"; }
+    npm() { __tweedill_npm npm "$@"; }
+    npx() { __tweedill_npm npx "$@"; }
+    pnpm() { __tweedill_npm pnpm "$@"; }
+    pnpx() { __tweedill_npm pnpx "$@"; }
   '';
 in
 {
@@ -43,7 +54,8 @@ in
     activation.tweedillNpmrc = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       for line in \
         '@tweedill:registry=https:${tweedillRegistry}' \
-        '${tweedillRegistry}:_authToken=''${TWEEDILL_NPM_TOKEN}'; do
+        '${tweedillRegistry}:_authToken=''${TWEEDILL_NPM_TOKEN}' \
+        'min-release-age-exclude[]=@tweedill/*'; do
         if ! grep -qxF "$line" "$HOME/.npmrc" 2>/dev/null; then
           run touch "$HOME/.npmrc"
           run chmod 600 "$HOME/.npmrc"
