@@ -12,9 +12,9 @@ renaming a module: names come from file paths.
   its company may manage it. Everything outside a profile reaches it.
 - **A new module** also has to be listed in its group's `default.nix` or in a
   profile, and `git add`ed: the flake only sees tracked files.
-- **Live files**: `nvim/`, Claude Code's `settings.json` and opencode's
-  `*.json*` are symlinked from this working copy, so an edit takes effect
-  without a switch.
+- **Live files**: `nvim/`, Claude Code's `settings.json` and global `CLAUDE.md`,
+  and opencode's `*.json*` are symlinked from this working copy, so an edit
+  takes effect without a switch.
 
 ## Checking a change
 

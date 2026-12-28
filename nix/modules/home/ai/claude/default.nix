@@ -17,6 +17,12 @@
     sessionVariables.CLAUDE_CONFIG_DIR = "${config.xdg.configHome}/claude";
   };
 
-  xdg.configFile."claude/settings.json".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.dotfiles.root}/nix/modules/home/ai/claude/settings.json";
+  xdg.configFile = {
+    "claude/settings.json".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.dotfiles.root}/nix/modules/home/ai/claude/settings.json";
+    # Instructions for every session, in any repo. Linked for the same reason:
+    # Claude can edit its own memory files.
+    "claude/CLAUDE.md".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.dotfiles.root}/nix/modules/home/ai/claude/CLAUDE.md";
+  };
 }
