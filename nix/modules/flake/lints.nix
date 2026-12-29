@@ -13,15 +13,18 @@
 # because it runs against the real git root. Formatting is not checked here --
 # CI runs `nix fmt -- --ci` for that, over the whole repo rather than this
 # subset.
+#
+# hardware-configuration.nix is left out, here and in the hooks: it is generated,
+# and what nixos-generate-config writes doesn't pass.
 {
   perSystem =
     { pkgs, ... }:
     {
       checks.lints = pkgs.runCommand "nix-lints" { } ''
         cd ${../..}
-        ${pkgs.statix}/bin/statix check
+        ${pkgs.statix}/bin/statix check --ignore '**/hardware-configuration.nix'
         ${pkgs.deadnix}/bin/deadnix --no-lambda-pattern-names --fail
-        find . -name '*.nix' -exec ${pkgs.nixf-diagnose}/bin/nixf-diagnose {} +
+        find . -name '*.nix' ! -name hardware-configuration.nix -exec ${pkgs.nixf-diagnose}/bin/nixf-diagnose {} +
         touch $out
       '';
     };

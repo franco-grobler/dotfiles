@@ -16,6 +16,7 @@ This book covers:
 - **Setting up a Mac**: what to carry off the old Mac, what to install before
   nix, the bootstrap, the steps that come after the first switch, and what is
   different on the work MacBook.
+- **The Linux laptop**: reinstalling it with an encrypted disk.
 - **Reference**: the day-to-day `just` recipes and how the module tree is put
   together.
 

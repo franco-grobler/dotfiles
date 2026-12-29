@@ -32,7 +32,7 @@ repos:
       # and `deadnix --edit` are there by hand when you want the rewrite.
       - id: statix
         name: statix
-        entry: statix check
+        entry: statix check --ignore '**/hardware-configuration.nix'
         language: system
         files: \.nix$
         pass_filenames: false
@@ -50,6 +50,7 @@ repos:
         entry: nixf-diagnose
         language: system
         files: \.nix$
+        exclude: /hardware-configuration\.nix$ # generated
 
       # Settings are in .shellcheckrc. CI runs the same check over every script.
       - id: shellcheck

@@ -8,10 +8,15 @@
 # Hosts are filtered to the system currently being evaluated, so a linux runner
 # checks the linux hosts and a mac checks the macs; `nix flake check --all-systems`
 # still only *evaluates* the rest, which is the useful half on the wrong kernel.
-{ config, lib, ... }:
+{
+  config,
+  inputs,
+  lib,
+  ...
+}:
 {
   perSystem =
-    { system, ... }:
+    { pkgs, system, ... }:
     let
       forSystem = lib.filterAttrs (
         _: host: host.pkgs.stdenv.hostPlatform.system == system
@@ -31,6 +36,16 @@
         ) config.flake.nixosConfigurations
         // checksFor "home" (
           host: host.activationPackage
-        ) config.flake.homeConfigurations;
+        ) config.flake.homeConfigurations
+        # The laptop's disk layout, which no host imports. Builds the script the
+        # disko command would run, the same way it does.
+        // lib.optionalAttrs (system == "x86_64-linux") {
+          disk-nixos-x8664 = import "${inputs.disko}/cli.nix" {
+            inherit pkgs;
+            mode = "destroy,format,mount";
+            diskoFile = ../nixos/hosts/nixos-x8664/disk.nix;
+            device = "/dev/disk/by-path/example";
+          };
+        };
     };
 }

@@ -75,8 +75,8 @@ nix-token item="op://3qgfzteicksd5qcf74e5wphy7q/4hrgqattsgtiqhrvqd7l5jbese/crede
 
 # Regenerate this machine's hardware-configuration.nix (run on the linux host).
 [group('Nix')]
-nix-hardware host="":
-    @_scripts/nix_hardware.sh "{{ host }}"
+nix-hardware host="" root="/":
+    @_scripts/nix_hardware.sh "{{ host }}" "{{ root }}"
 
 # Update system flake lockfile and Neovim plugin lockfile.
 [group('Nix')]

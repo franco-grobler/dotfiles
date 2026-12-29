@@ -22,11 +22,14 @@
 
   # Legacy BIOS/MBR: the disk is a single ext4 partition with no EFI system
   # partition, so systemd-boot (UEFI-only) cannot be used here. GRUB installs
-  # its boot code into the MBR gap ahead of sda1.
+  # its boot code into the MBR gap ahead of sda1. disk.nix is the encrypted
+  # layout to reinstall with (docs/src/linux-laptop.md).
   boot.loader.grub = {
     enable = true;
     device = "/dev/sda";
     useOSProber = false;
+    # Kernels get copied to /boot, a small partition of its own once encrypted.
+    configurationLimit = 20;
   };
 
   dotfiles.users.francogrobler = {

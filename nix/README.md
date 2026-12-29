@@ -97,7 +97,7 @@ home/
 ├── terminal/           ghostty tmux tmuxinator sesh
 ├── vcs/                git gh glab lazygit git-cliff jujutsu worktrunk
 │                       forgejo-cli (personal profile only)
-├── code/               neovim languages atlas npm pnpm octave posting
+├── code/               neovim languages atlas npm pnpm posting
 │   │                   package-proxy tweedill-npm (personal profile only)
 │   └── languages/      go python rust nix lua sh web tex markdown docker dlv misc
 ├── ai/                 claude opencode cursor-cli
@@ -231,7 +231,9 @@ just nix-update # refresh flake.lock
 On the linux host, `just nix-hardware` regenerates its
 `hardware-configuration.nix` in place from `nixos-generate-config`. Pass the
 host explicitly on a fresh install, before the hostname matches the flake
-attribute: `just nix-hardware nixos-x8664`.
+attribute, along with where the new system is mounted:
+`just nix-hardware nixos-x8664 /mnt`. The `disk.nix` next to it is the layout to
+reinstall with; see [Encrypting the Linux laptop](../docs/src/linux-laptop.md).
 
 ## Secrets
 
