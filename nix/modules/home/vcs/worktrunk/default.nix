@@ -2,6 +2,7 @@
 # and its own tmux session.
 #
 #   wt-clone URL            bare clone plus a worktree for the default branch
+#   wt-clone -S URL         the same without tmux sessions
 #   wt switch -c BRANCH     new branch, worktree and session
 #   wt remove               drop all three, keeping an unmerged branch
 #   wt step prune           the same for everything already merged

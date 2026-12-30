@@ -7,8 +7,9 @@ its repo, links the `.env` files into it and starts its tmux session.
   `wt -C <repo> switch --create <branch> --no-cd --format=json`, which prints
   the path. Leave out `--create` for a branch that exists. This is for subagents
   too: pass it on in their prompt.
-- **Cloning a repo to work in:** `wt-clone [-b BRANCH] URL DIR`, with `DIR`
-  beside the related repos in `~/Code/<group>/`.
+- **Cloning a repo to work in:** `wt-clone -S [-b BRANCH] URL DIR`, with `DIR`
+  beside the related repos in `~/Code/<group>/`. Always pass `-S`: it skips the
+  tmux sessions, which are for the user's own clones.
 - **Removing one you made:** `wt remove <branch>`, once its work is merged or
   the user says so.
 - **Anything else about `wt`:** the `worktrunk:worktrunk` skill.

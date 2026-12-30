@@ -1,6 +1,8 @@
 # Clones a repo as a bare one with a worktree per branch.
 #
-#   wt-clone [-b BRANCH] URL [DIR]
+#   wt-clone [-S] [-b BRANCH] URL [DIR]
+#
+#   -S              no tmux session for the new worktrees
 #
 #   DIR/.git        the bare repo
 #   DIR/<default>   worktree for the default branch, home of the .env files
@@ -10,14 +12,16 @@
 # leaves out the fetch refspec, so nothing would track origin.
 
 usage() {
-  echo "usage: wt-clone [-b BRANCH] URL [DIR]" >&2
+  echo "usage: wt-clone [-S] [-b BRANCH] URL [DIR]" >&2
   exit 2
 }
 
 branch=
-while getopts b: opt; do
+while getopts Sb: opt; do
   case $opt in
     b) branch=$OPTARG ;;
+    # Read by wt-session. Not `wt --no-hooks`, which would skip the .env links.
+    S) export WT_NO_SESSION=1 ;;
     *) usage ;;
   esac
 done

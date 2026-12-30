@@ -3,6 +3,8 @@
 #   wt-session start WORKTREE [LAYOUT]   detached session, laid out by tmux-layout
 #   wt-session stop WORKTREE             kills every session rooted there
 #
+# start does nothing when WT_NO_SESSION is set, as `wt-clone -S` does.
+#
 # tmux rather than sesh, which can only create a session by switching to it. The
 # picker still lists these: sesh reads live tmux sessions.
 
@@ -33,6 +35,7 @@ layout=${3:-}
 
 case $action in
   start)
+    [[ -n ${WT_NO_SESSION:-} ]] && exit 0
     name=$(session_name "$worktree")
     tmux has-session -t "=$name" 2>/dev/null && exit 0
     pane=$(tmux new-session -d -P -F '#{pane_id}' -s "$name" -c "$worktree")
