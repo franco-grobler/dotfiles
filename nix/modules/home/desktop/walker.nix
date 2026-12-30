@@ -5,7 +5,7 @@
 # Walker cannot function without Elephant running: Elephant supplies the
 # `desktopapplications` provider, which is what shows the application list on
 # an empty query. Both run as systemd user services bound to
-# graphical-session.target, so Super+Space (`walker`, bound in hyprland.nix)
+# graphical-session.target, so Super+Space (`walker`, bound in hyprland.lua)
 # opens instantly with the app list.
 #
 # The Tokyo Night theme inherits Walker's default theme; only colours and font

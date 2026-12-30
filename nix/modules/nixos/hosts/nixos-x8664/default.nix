@@ -20,6 +20,9 @@
 
   networking.hostName = "nixos-x8664";
 
+  # Skip libva's driver probe and go straight to iHD, for this Intel GPU.
+  environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
+
   # Legacy BIOS/MBR: the disk is a single ext4 partition with no EFI system
   # partition, so systemd-boot (UEFI-only) cannot be used here. GRUB installs
   # its boot code into the MBR gap ahead of sda1. disk.nix is the encrypted

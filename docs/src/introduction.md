@@ -10,13 +10,15 @@ be listed by hand, and a file's location gives it its name.
 | `Francos-MacBook-Air` | darwin | same as the Pro; kept until the Air is handed off       |
 | `CSLGPKPMH9Y4X`       | darwin | base, dev, terminal, monitor, **work**                  |
 | `nixos-x8664`         | nixos  | base, dev, terminal, monitor, **desktop**, **personal** |
+| `nixos-generic`       | nixos  | the same, for any x86_64 PC; what the installer ISO has |
 
 This book covers:
 
 - **Setting up a Mac**: what to carry off the old Mac, what to install before
   nix, the bootstrap, the steps that come after the first switch, and what is
   different on the work MacBook.
-- **The Linux laptop**: reinstalling it with an encrypted disk.
+- **Linux**: the installer ISO that puts this setup on any PC, and reinstalling
+  the laptop with an encrypted disk.
 - **Reference**: the day-to-day `just` recipes and how the module tree is put
   together.
 

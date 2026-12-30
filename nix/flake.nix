@@ -27,8 +27,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Partitions a disk from config. Only run by hand, when reinstalling the
-    # laptop (docs/src/linux-laptop.md); no host imports it.
+    # Partitions a disk from config: in the installer ISO (docs/src/installer.md),
+    # and by hand when reinstalling the laptop (docs/src/linux-laptop.md).
     disko = {
       url = "github:nix-community/disko/latest";
       inputs.nixpkgs.follows = "nixpkgs";

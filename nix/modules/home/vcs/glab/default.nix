@@ -17,7 +17,11 @@ in
     activation.glabConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       # glab refuses to run unless aliases.yml is 600, but git checks files out
       # as 644, so a fresh clone would break every glab call below.
-      run chmod 600 ${lib.escapeShellArg aliases}
+      # After an offline install there is no clone yet, and a failure here would
+      # stop the rest of home-manager.
+      if [[ -e ${lib.escapeShellArg aliases} ]]; then
+        run chmod 600 ${lib.escapeShellArg aliases}
+      fi
       run ${glab} config set --global git_protocol ssh
       run ${glab} config set --global editor nvim
       run ${glab} config set --global glamour_style dark

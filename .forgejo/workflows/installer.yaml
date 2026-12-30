@@ -1,0 +1,51 @@
+name: Installer ISO
+
+# Builds the ISO that installs this setup on any x86_64 PC (docs/src/installer.md).
+# Monthly, so that a recent one is there when it is needed, and by hand before
+# an install.
+#
+# The ISO stays in builder's store, to be copied with the command at the end of
+# the log. It is not uploaded as an artifact or a release: those live on
+# Forgejo's own volume, which is small and backed up every night. builder's
+# garbage collector may take the ISO when the disk fills up; run this again.
+on:
+  schedule:
+    - cron: "0 3 1 * *" # The 1st of the month, 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: installer
+  cancel-in-progress: true
+
+# builder's Nix, as in ci.yaml.
+env:
+  NIX_REMOTE: daemon
+  NIX_CONFIG: extra-experimental-features = nix-command flakes
+
+jobs:
+  iso:
+    name: Build the ISO
+    # builder, for its warm store: most of what goes in is there already.
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Use builder's Nix
+        run: |
+          test -S /nix/var/nix/daemon-socket/socket
+          echo /nix/var/nix/profiles/default/bin >>"$GITHUB_PATH"
+
+      - name: Build
+        run: |
+          set -euo pipefail
+          out=$(nix build ./nix#installer-iso --no-link --print-out-paths --print-build-logs)
+          iso=$(echo "$out"/iso/*.iso)
+          ls -lh "$iso"
+          sha256sum "$iso"
+          echo "Copy it to this folder with:"
+          echo "  scp dev@builder.k8s.lab.bamboo.grobler.fyi:$iso ."

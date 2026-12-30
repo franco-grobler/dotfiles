@@ -117,7 +117,7 @@ darwin/                 base homebrew users home-manager
 nixos/                  base users home-manager docker networking ssh
 ├── system/             nix-daemon locale
 ├── desktop/            hyprland greetd audio chrome
-└── hosts/              nixos-x8664
+└── hosts/              nixos-x8664 nixos-generic
 ```
 
 Every folder with a `default.nix` is importable as one name; every file inside
@@ -170,6 +170,7 @@ declaration rather than a grep. See `darwin/users.nix`.
 | `Francos-MacBook-Air` | darwin | same as the Pro; kept until the Air is handed off             |
 | `CSLGPKPMH9Y4X`       | darwin | base, dev, terminal, monitor, **work** — no personal identity |
 | `nixos-x8664`         | nixos  | base, dev, terminal, monitor, **desktop**, **personal**       |
+| `nixos-generic`       | nixos  | the same, for any x86_64 PC; what the installer ISO has       |
 
 The filename is the configuration name, so `darwin-rebuild switch --flake .`
 resolves by hostname. Stand-alone home-manager outputs exist too:
@@ -216,6 +217,7 @@ nixpkgs' release matches its own branch. To base a host on unstable, move
 | `formatter.nix`           | `nix fmt` for the whole repo, not just the nix tree                          |
 | `checks.nix`              | re-exposes every host as a `checks` output, so `nix flake check` builds them |
 | `lints.nix`               | statix, deadnix + nixf-diagnose as a `checks` output, so CI gates on them    |
+| `installer/`              | the installer ISO that carries `nixos-generic`, prebuilt                     |
 | `dev-shell.nix`           | `nix develop`: installs the git hooks, and the tools they call               |
 
 ## Day to day

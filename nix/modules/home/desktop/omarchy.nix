@@ -1,34 +1,23 @@
 # Omarchy-style helpers: keybinding cheatsheet and system menu.
 #
 # Both are plain Walker dmenu wrappers so they follow the Tokyo Night Walker
-# theme with no extra styling. Keybindings live in hyprland.nix:
+# theme with no extra styling. Keybindings live in
+# hyprland/hyprland.lua:
 #   Super+Shift+/        -> omarchy-show-keybindings
 #   Super+Alt+Space      -> omarchy-menu (also the Waybar logo click)
 { pkgs, ... }:
 let
   showKeybindings = pkgs.writeShellScriptBin "omarchy-show-keybindings" ''
     set -euo pipefail
-    conf="$HOME/.config/hypr/hyprland.conf"
-    [[ -f $conf ]] || { echo "hyprland.conf not found at $conf" >&2; exit 1; }
-    grep -h '^[[:space:]]*bind' "$conf" |
-      awk -F, '
-      {
-        sub(/#.*/, "");
-        sub(/^[[:space:]]*bind[elm]*[[:space:]]*=[[:space:]]*/, "", $1);
-        key_combo = $1 " + " $2;
-        gsub(/^[ \t]+|[ \t]+$/, "", key_combo);
-        gsub(/[ \t]+/, " ", key_combo);
-        action = "";
-        for (i = 3; i <= NF; i++) {
-          action = action $i (i < NF ? "," : "");
-        }
-        sub(/^[[:space:]]*exec[[:space:]]*,?[[:space:]]*/, "", action);
-        gsub(/^[ \t]+|[ \t]+$/, "", action);
-        if (key_combo != "" && action != "") {
-          printf "%-35s → %s\n", key_combo, action;
-        }
-      }' |
-      walker --dmenu --prompt "Hyprland Keybindings…"
+    # Mouse binds have no key worth looking up. modmask is a bit per modifier.
+    hyprctl binds -j |
+      ${pkgs.jq}/bin/jq -r '
+        def mod($bit; $name): if (.modmask / $bit | floor) % 2 == 1 then $name else empty end;
+        .[] | select(.has_description and .mouse == false)
+        | ([mod(64; "Super"), mod(4; "Ctrl"), mod(8; "Alt"), mod(1; "Shift"), .key] | join(" + "))
+          + "  →  " + .description
+      ' |
+      walker --dmenu --placeholder "Hyprland Keybindings…"
   '';
 
   menu = pkgs.writeShellScriptBin "omarchy-menu" ''
@@ -46,7 +35,7 @@ let
       "Exit Hyprland (Super+Shift+Esc)" \
       "Reboot (Super+Ctrl+Esc)" \
       "Power off (Super+Shift+Ctrl+Esc)" \
-      | walker --dmenu --prompt "Omarchy…")
+      | walker --dmenu --placeholder "Omarchy…")
 
     case "$choice" in
       "Launcher"*) walker ;;
@@ -58,7 +47,7 @@ let
       "Colour picker") hyprpicker -a ;;
       "Toggle waybar") pkill -SIGUSR1 waybar ;;
       "Lock"*) hyprlock ;;
-      "Exit"*) hyprctl dispatch exit ;;
+      "Exit"*) hyprctl dispatch 'hl.dsp.exit()' ;;
       "Reboot"*) reboot ;;
       "Power off"*) systemctl poweroff ;;
       *) exit 0 ;;

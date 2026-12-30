@@ -12,6 +12,10 @@ starts. Two things follow from that:
 - A reboot over ssh leaves it waiting at the passphrase prompt until someone
   types it on the laptop itself.
 
+There is a quicker way: after the backup in step 1, use the [ready-made
+installer](installer.md) and come back to step 6 for your files and connections.
+This page is the way that needs nothing from the homelab.
+
 You need a USB stick for the installer, a wired connection if you can (Wi-Fi
 works too), a Mac for the backup, and this page open on something other than the
 laptop.

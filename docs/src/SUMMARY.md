@@ -11,9 +11,10 @@
 - [The work MacBook](new-mac/work-mac.md)
 - [Troubleshooting](new-mac/troubleshooting.md)
 
-# The Linux laptop
+# Linux
 
-- [Encrypting the disk](linux-laptop.md)
+- [Installing on any PC](installer.md)
+- [Encrypting the laptop](linux-laptop.md)
 
 # Reference
 

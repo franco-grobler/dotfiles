@@ -1,7 +1,7 @@
 # Hyprland at the system level: the compositor binary, the session file greetd
 # offers at login, portals, polkit, bluetooth/power services the Waybar
 # modules expect, and fonts for the bar/launcher icons. The *configuration*
-# lives in home/desktop/hyprland.nix.
+# lives in home/desktop/hyprland.
 { pkgs, ... }:
 {
   programs.hyprland = {
@@ -54,8 +54,6 @@
     sessionVariables = {
       # Tell Electron/Chromium apps to use Wayland rather than XWayland.
       NIXOS_OZONE_WL = "1";
-      # Skip libva's driver probe and go straight to iHD.
-      LIBVA_DRIVER_NAME = "iHD";
     };
 
     systemPackages = with pkgs; [

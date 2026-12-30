@@ -1,5 +1,5 @@
 # Notification daemon, Tokyo Night. Started by its own systemd user unit,
-# not Hyprland's exec-once -- see hyprland.nix.
+# not Hyprland's exec-once -- see hyprland.lua.
 #
 # Palette: bg #1a1b26, fg #c0caf5, border #3b4261, progress/blue #7aa2f7.
 {

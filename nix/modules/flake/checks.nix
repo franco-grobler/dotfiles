@@ -46,6 +46,18 @@
             diskoFile = ../nixos/hosts/nixos-x8664/disk.nix;
             device = "/dev/disk/by-path/example";
           };
+          # Hyprland starts on its stock config when it can't read ours, so an
+          # update can lose the whole desktop without failing a build.
+          hyprland-config =
+            let
+              host = config.flake.nixosConfigurations.nixos-x8664.config;
+              user = lib.head (lib.attrValues host.home-manager.users);
+            in
+            pkgs.runCommand "hyprland-config" { } ''
+              export HOME=$TMPDIR XDG_RUNTIME_DIR=$TMPDIR
+              ${lib.getExe' host.programs.hyprland.package "Hyprland"} --verify-config \
+                --config ${user.xdg.configFile."hypr/hyprland.lua".source} | tee $out
+            '';
         };
     };
 }

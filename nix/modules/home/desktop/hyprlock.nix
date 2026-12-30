@@ -1,4 +1,4 @@
-# Lock screen, Tokyo Night. Bound to Super+Escape in hyprland.nix and driven
+# Lock screen, Tokyo Night. Bound to Super+Escape in hyprland.lua and driven
 # by hypridle.nix after 5 minutes idle.
 #
 # Palette: bg #1a1b26, fg #c0caf5, blue #7aa2f7, red #f7768e, green #9ece6a.
