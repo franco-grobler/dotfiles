@@ -27,6 +27,11 @@ From then on every switch pins it to the host file's name
 [Adding a host](#adding-a-host)), or override the lookup for each command with
 `NIXNAME=<host> just …`.
 
+macOS can still add a number later (`…-2`), when it sees the name taken on the
+network. The script then uses the host file without the number and says so, and
+the next switch puts the name back. A second Mac that really is `…-2` needs a
+host file of its own first, or it gets the other Mac's configuration.
+
 ## 2. The account name must match
 
 The host declares its user in `dotfiles.users`, and nix-darwin manages that
