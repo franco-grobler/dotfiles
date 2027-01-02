@@ -12,8 +12,10 @@ worktree-path = "{% if repo_path is endingwith('/.git') or repo_path is endingwi
 delete-branch = true # only once merged; -D forces it
 
 # Blocking, so the env files are there before anything runs in the worktree.
+# A bare clone with no worktree for its default branch has no primary worktree;
+# wt then leaves the variable undefined, which would fail the whole switch.
 [pre-start]
-link-env = "wt-link-env {{ primary_worktree_path }} {{ worktree_path }}"
+link-env = "wt-link-env {{ primary_worktree_path | default('') }} {{ worktree_path }}"
 
 [post-start]
 session = "wt-session start {{ worktree_path }} worktree"
