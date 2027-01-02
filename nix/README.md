@@ -38,8 +38,7 @@ vcs/
 ├── jujutsu.nix
 ├── gh/
 │   ├── default.nix
-│   ├── config.yml
-│   └── hosts.yml
+│   └── config.yml
 ├── git-cliff/{default.nix, cliff.toml}
 └── lazygit/{default.nix, config.yml}
 ```
